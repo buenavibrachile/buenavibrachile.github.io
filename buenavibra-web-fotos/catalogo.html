@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo · BuenaVibra</title>
+  <meta name="description" content="Catálogo BuenaVibra: aromas, maquillaje, accesorios, packs y gift cards. Arma tu carrito y pide por WhatsApp.">
+  <meta property="og:title" content="Catálogo · BuenaVibra">
+  <meta property="og:description" content="Catálogo BuenaVibra: aromas, maquillaje, accesorios, packs y gift cards. Arma tu carrito y pide por WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./catalogo.css">
+</head>
+<body data-pagina="catalogo" class="pagina-catalogo">
+
+  <!-- ===== BARRA PROMO ===== -->
+  <div class="promo" role="region" aria-label="Información de entregas">
+    <div class="promo__pista">
+      <ul class="promo__lista"><li>Delivery en Copiapó $3.000</li><li>Paipote $4.000</li><li>Retiro gratis en Av. Los Loros con Villarrica</li><li>Envíos a otras ciudades vía Blue Express</li><li>Lunes a viernes de 10:00 a 18:00</li><li>Coordinamos todo por WhatsApp</li></ul>
+      <ul class="promo__lista" aria-hidden="true"><li>Delivery en Copiapó $3.000</li><li>Paipote $4.000</li><li>Retiro gratis en Av. Los Loros con Villarrica</li><li>Envíos a otras ciudades vía Blue Express</li><li>Lunes a viernes de 10:00 a 18:00</li><li>Coordinamos todo por WhatsApp</li></ul>
+    </div>
+  </div>
+
+  <!-- ===== NAVEGACIÓN ===== -->
+  <nav class="nav" aria-label="Principal">
+    <a class="nav__logo" href="index.html" aria-label="BuenaVibra, ir al inicio"></a>
+    <ul class="nav__links">
+      <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+      <li><a href="catalogo.html?categoria=packs">Packs</a></li>
+      <li><a href="index.html#presupuesto">Por presupuesto</a></li>
+      <li><a href="index.html#giftcard">Gift card</a></li>
+      <li><a href="index.html#entregas">Entregas</a></li>
+    </ul>
+    <div class="nav__acciones">
+      <a class="nav__whatsapp" href="https://wa.me/56977808647?text=%C2%A1Hola%21%20Vengo%20de%20la%20web%20de%20BuenaVibra%20%F0%9F%92%9C" target="_blank" rel="noopener">WhatsApp</a>
+      <button class="nav__carrito" type="button" data-abrir-carrito aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="nav__carrito-texto">Carrito</span>
+        <b class="contador" data-contador hidden>0</b>
+      </button>
+    </div>
+  </nav>
+
+
+  <main class="cat">
+
+    <!-- ===== ENCABEZADO ===== -->
+    <header class="cat-encabezado">
+      <nav class="cat-migas" aria-label="Ruta">
+        <a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Catálogo</span>
+      </nav>
+      <h1 class="titulo"><span class="trazo">Catálogo<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4,14 C50,2 80,22 130,12 S220,4 296,14" /></svg></span></h1>
+    </header>
+
+    <div class="cat-layout">
+
+      <!-- ===== FILTROS (izquierda en computador, panel en celular) ===== -->
+      <aside class="cat-filtros" id="filtros" aria-label="Filtros">
+        <div class="cat-filtros__cabecera">
+          <h2>Filtros</h2>
+          <button class="boton-cerrar" type="button" data-cerrar-filtros aria-label="Cerrar filtros">×</button>
+        </div>
+        <section class="filtro">
+          <h3 class="filtro__titulo">Categoría</h3>
+          <ul class="filtro__categorias" id="filtro-categorias"></ul>
+        </section>
+        <section class="filtro">
+          <h3 class="filtro__titulo">Aroma</h3>
+          <div class="filtro__chips" id="filtro-aromas"></div>
+        </section>
+        <section class="filtro">
+          <h3 class="filtro__titulo">Marca</h3>
+          <div class="filtro__marcas" id="filtro-marcas"></div>
+        </section>
+        <div class="cat-filtros__pie">
+          <button class="btn-link" type="button" id="limpiar-filtros">Limpiar filtros</button>
+          <button class="btn btn--lleno cat-filtros__ver" type="button" data-cerrar-filtros>Ver productos</button>
+        </div>
+      </aside>
+      <div class="cat-velo" data-cerrar-filtros hidden></div>
+
+      <!-- ===== RESULTADOS ===== -->
+      <section class="cat-resultados" aria-label="Productos">
+        <div class="cat-barra">
+          <button class="cat-barra__filtros" type="button" id="abrir-filtros" aria-controls="filtros" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 4v6M8 14v6" /></svg>
+            Filtros
+          </button>
+          <p class="cat-barra__conteo" id="conteo" aria-live="polite">Cargando productos…</p>
+          <label class="cat-orden">
+            <span class="cat-orden__etiqueta">Ordenar</span>
+            <select id="orden">
+              <option value="destacados">Destacados</option>
+              <option value="nombre-asc">Nombre: A a Z</option>
+              <option value="nombre-desc">Nombre: Z a A</option>
+              <option value="precio-asc">Precio: menor a mayor</option>
+              <option value="precio-desc">Precio: mayor a menor</option>
+            </select>
+          </label>
+        </div>
+        <div class="cat-activos" id="filtros-activos"></div>
+        <!-- Las tarjetas se generan desde catalogo.js -->
+        <ul class="cat-grilla" id="grilla"></ul>
+        <div class="cat-vacio" id="vacio" hidden>
+          <div class="cat-vacio__isotipo" aria-hidden="true"></div>
+          <h2>No encontramos productos con esos filtros</h2>
+          <p>Prueba con otra combinación o escríbenos: quizás lo tenemos guardado.</p>
+          <button class="btn btn--lleno" type="button" id="vacio-limpiar">Limpiar filtros</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer__contenido">
+      <div class="footer__marca">
+        <div class="footer__isotipo" aria-hidden="true"></div>
+        <p>Aromas, maquillaje y accesorios con buena vibra.</p>
+      </div>
+      <nav class="footer__links" aria-label="Secciones">
+        <a href="catalogo.html">Catálogo</a>
+        <a href="catalogo.html?categoria=packs">Packs</a>
+        <a href="index.html#giftcard">Gift card</a>
+        <a href="index.html#entregas">Entregas</a>
+        <a href="index.html#preguntas">Preguntas</a>
+      </nav>
+      <div class="footer__contacto">
+        <a href="https://wa.me/56977808647?text=%C2%A1Hola%21%20Vengo%20de%20la%20web%20de%20BuenaVibra%20%F0%9F%92%9C" target="_blank" rel="noopener">WhatsApp +56 9 7780 8647</a>
+        <p>Lunes a viernes, 10:00 a 18:00</p>
+        <p>Retiro: Av. Los Loros con Villarrica, Copiapó</p>
+      </div>
+    </div>
+    <p class="footer__legal">© <span data-anio>2026</span> BuenaVibra. Las marcas de terceros pertenecen a sus respectivos dueños.</p>
+  </footer>
+
+  <a class="whatsapp-flotante" href="https://wa.me/56977808647?text=%C2%A1Hola%21%20Vengo%20de%20la%20web%20de%20BuenaVibra%20%F0%9F%92%9C" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.7 1.9 6.6L3 29l7.1-2.2c1.8 1 3.8 1.5 5.9 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3zm6.3 17.8c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.1-2.1-.1-.5-.2-1.1-.4-1.9-.7-3.3-1.4-5.5-4.7-5.6-4.9-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5.3.6.9 2.1.9 2.3.1.2.1.3 0 .5-.1.2-.2.3-.3.5l-.5.5c-.2.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.2.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.3.7-.2.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.1.1.8-.2 1.6z"/></svg>
+  </a>
+
+  <script src="./datos.js"></script>
+  <script src="./script.js"></script>
+  <script src="./catalogo.js"></script>
+</body>
+</html>
