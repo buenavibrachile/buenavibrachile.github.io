@@ -67,7 +67,7 @@
 
 
   /* ===== 3. CONTEOS Y PACKS (desde los datos) ===== */
-  BV.cargarDatos().then(({ todos }) => {
+  BV.cargarDatos().then(({ todos, productos }) => {
     document.querySelectorAll("[data-contar]").forEach((el) => {
       const n = todos.filter((p) => p.categoria === el.dataset.contar).length;
       el.textContent = `${n} ${n === 1 ? "producto" : "productos"}`;
@@ -75,7 +75,7 @@
 
     const lista = $("#packs-lista");
     if (lista) {
-      const packs = todos.filter((p) => p.esPack);
+      const packs = todos.filter((p) => p.esSet || p.esPack);
       lista.innerHTML = packs.map((p, i) => `
         <li class="pack revelar" style="--retraso:${i * 0.07}s">
           <button type="button" class="pack__boton" data-ver="${escapar(p.sku)}">
@@ -83,28 +83,25 @@
               <span class="pack__nombre">${escapar(p.nombre.replace(/^Pack /, ""))}</span>
               <span class="pack__formato">${escapar(p.formato)}</span>
             </span>
-            <span class="pack__precio">${precioCLP(p.precio)} <s>${precioCLP(p.precioSuelto)}</s></span>
+            <span class="pack__precio">${BVUI.precioTexto(p)}</span>
           </button>
         </li>`).join("") || `<li class="pack"><p>Pronto vuelven los packs.</p></li>`;
       BVUI.observarRevelar(lista);
     }
 
-    iniciarPresupuesto(todos);
+    iniciarPresupuesto(productos);
   });
 
 
   /* ===== 4. COMPRA POR PRESUPUESTO ===== */
   // Busca dos combinaciones de 1 a 3 productos que lleguen lo más cerca posible del monto, sin pasarse
-  const buscarCombinaciones = (todos, monto) => {
-    const candidatos = todos
-      .filter((p) => !p.esGift && p.precio <= monto)
+  // Usa productos reales (incluye los full size que en el catálogo van agrupados) y el precio combo
+  const buscarCombinaciones = (productos, monto) => {
+    const candidatos = productos
+      .filter((p) => p.precio <= monto)
       .sort((a, b) => b.precio - a.precio);
 
-    const choca = (a, b) =>
-      a.sku === b.sku ||
-      (a.esPack && a.componentes.some((c) => c.sku === b.sku)) ||
-      (b.esPack && b.componentes.some((c) => c.sku === a.sku)) ||
-      (a.nombre === b.nombre && a.marca === b.marca);
+    const choca = (a, b) => a.sku === b.sku || (a.nombre === b.nombre && a.marca === b.marca && a.formato === b.formato);
 
     const combos = [];
     const n = candidatos.length;
@@ -113,25 +110,23 @@
       combos.push([a]);
       for (let j = i + 1; j < n; j++) {
         const b = candidatos[j];
-        if (a.precio + b.precio > monto || choca(a, b)) continue;
+        if (choca(a, b) || BV.precioCombo([a, b]).total > monto) continue;
         combos.push([a, b]);
         for (let k = j + 1; k < n; k++) {
           const c = candidatos[k];
-          if (a.precio + b.precio + c.precio > monto || choca(a, c) || choca(b, c)) continue;
+          if (choca(a, c) || choca(b, c) || BV.precioCombo([a, b, c]).total > monto) continue;
           combos.push([a, b, c]);
         }
       }
     }
 
-    const puntaje = (combo) => {
-      const total = combo.reduce((t, p) => t + p.precio, 0);
+    const puntaje = (combo, total, ahorro) => {
       const categorias = new Set(combo.map((p) => p.categoria)).size;
-      const packs = combo.filter((p) => p.esPack).length;
-      return total / monto + categorias * 0.04 + packs * 0.03 + (combo.length > 1 ? 0.02 : 0);
+      return total / monto + categorias * 0.04 + (ahorro ? 0.03 : 0) + (combo.length > 1 ? 0.02 : 0);
     };
 
     const ordenados = combos
-      .map((c) => ({ items: c, total: c.reduce((t, p) => t + p.precio, 0), puntaje: puntaje(c) }))
+      .map((c) => { const r = BV.precioCombo(c); return { items: c, total: r.total, ahorro: r.ahorro, puntaje: puntaje(c, r.total, r.ahorro) }; })
       .filter((c) => c.total >= monto * 0.55)
       .sort((x, y) => y.puntaje - x.puntaje);
 
@@ -143,7 +138,7 @@
     return [primera, segunda].filter(Boolean);
   };
 
-  function iniciarPresupuesto(todos) {
+  function iniciarPresupuesto(productos) {
     const zona = $("#combinaciones");
     const rango = $("#monto");
     const salida = $("#monto-texto");
@@ -153,7 +148,7 @@
       const monto = Number(rango.value);
       salida.textContent = precioCLP(monto);
       document.querySelectorAll("[data-monto]").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.monto) === monto));
-      const opciones = buscarCombinaciones(todos, monto);
+      const opciones = buscarCombinaciones(productos, monto);
       zona.innerHTML = opciones.length
         ? opciones.map((op, i) => `
           <article class="combo">
@@ -165,7 +160,7 @@
               ${op.items.map((p) => `
                 <li>
                   <button type="button" class="combo__item" data-ver="${escapar(p.sku)}">
-                    <span class="combo__foto${p.esPack ? " combo__foto--pack" : ""}">${BVUI.visual(p)}</span>
+                    <span class="combo__foto">${BVUI.visual(p)}</span>
                     <span class="combo__texto">
                       <span class="combo__nombre">${escapar(p.nombre)}</span>
                       <span class="combo__detalle">${escapar(p.marca ? p.marca + " · " : "")}${escapar(p.formato.split(" · ")[0])}</span>
@@ -174,6 +169,7 @@
                   </button>
                 </li>`).join("")}
             </ul>
+            ${op.ahorro ? `<p class="combo__ahorro">Incluye precio combo: ahorras ${precioCLP(op.ahorro)}</p>` : ""}
             <p class="combo__resto">${op.total < monto ? `Te quedan ${precioCLP(monto - op.total)} de margen` : "Justo en tu presupuesto"}</p>
             <button type="button" class="btn btn--linea btn--ancho" data-agregar-combo="${op.items.map((p) => p.sku).join(",")}">Agregar esta opción</button>
           </article>`).join("")

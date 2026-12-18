@@ -33,8 +33,8 @@
 
   const pasa = (p, ignorar = "") =>
     (ignorar === "categoria" || estado.categoria === "todas" || p.categoria === estado.categoria) &&
-    (ignorar === "aroma" || !estado.aromas.size || estado.aromas.has(p.aroma)) &&
-    (ignorar === "marca" || !estado.marcas.size || estado.marcas.has(p.marca));
+    (ignorar === "aroma" || !estado.aromas.size || p.aromas.some((a) => estado.aromas.has(a))) &&
+    (ignorar === "marca" || !estado.marcas.size || p.marcas.some((m) => estado.marcas.has(m)));
 
   const ordenar = (lista) => {
     const nombre = (a, b) => a.nombre.localeCompare(b.nombre, "es");
@@ -52,17 +52,20 @@
   /* ===== 2. TARJETAS ===== */
   const tarjeta = (p) => {
     let etiqueta = "";
-    if (p.esPack) etiqueta = `<span class="tarjeta__etiqueta tarjeta__etiqueta--pack">Pack · ahorra ${precioCLP(p.precioSuelto - p.precio)}</span>`;
+    if (p.esSet) etiqueta = `<span class="tarjeta__etiqueta tarjeta__etiqueta--pack">Precio combo</span>`;
+    else if (p.esPack) etiqueta = `<span class="tarjeta__etiqueta tarjeta__etiqueta--pack">${p.variantes.length > 1 ? `Pack · ${p.variantes.length} opciones` : "Pack"}</span>`;
+    else if (p.esGrupo) etiqueta = `<span class="tarjeta__etiqueta">${p.variantes.length} aromas</span>`;
     else if (!p.esGift && p.stock === 1) etiqueta = `<span class="tarjeta__etiqueta">Última unidad</span>`;
+    const marca = p.esGift ? "" : p.marcas.length > 1 ? "Varias marcas" : p.marcas[0] || "";
 
-    return `<li class="tarjeta${p.esPack ? " tarjeta--pack" : ""}${p.esGift ? " tarjeta--gift" : ""}">
+    return `<li class="tarjeta${p.esPack || p.esSet ? " tarjeta--pack" : ""}${p.esGift ? " tarjeta--gift" : ""}">
       <button type="button" class="tarjeta__foto" data-ver="${escapar(p.sku)}" aria-label="Ver ${escapar(p.nombre)}">${BVUI.visual(p)}</button>
       ${etiqueta}
       <div class="tarjeta__info">
-        ${p.marca && !p.esGift ? `<p class="tarjeta__marca">${escapar(p.marca)}</p>` : ""}
+        ${marca ? `<p class="tarjeta__marca">${escapar(marca)}</p>` : ""}
         <h3 class="tarjeta__nombre">${escapar(p.nombre)}</h3>
         <p class="tarjeta__formato">${escapar(p.formato)}</p>
-        <p class="tarjeta__precio">${precioCLP(p.precio)}${p.esPack ? ` <s>${precioCLP(p.precioSuelto)}</s>` : ""}</p>
+        <p class="tarjeta__precio">${BVUI.precioTexto(p)}</p>
         <button type="button" class="tarjeta__ver" data-ver="${escapar(p.sku)}">Ver</button>
       </div>
     </li>`;
@@ -82,13 +85,13 @@
     }).join("");
 
     $("#filtro-aromas").innerHTML = Object.entries(AROMAS).map(([clave, nombre]) => {
-      const n = contar((p) => pasa(p, "aroma") && p.aroma === clave);
+      const n = contar((p) => pasa(p, "aroma") && p.aromas.includes(clave));
       return `<button type="button" class="filtro__chip filtro__chip--${clave}" data-aroma="${clave}" aria-pressed="${estado.aromas.has(clave)}" ${!n && !estado.aromas.has(clave) ? "disabled" : ""}>${nombre}</button>`;
     }).join("");
 
-    const marcas = [...new Set(todos.filter((p) => !p.esGift).map((p) => p.marca).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+    const marcas = [...new Set(todos.filter((p) => !p.esGift).flatMap((p) => p.marcas))].sort((a, b) => a.localeCompare(b, "es"));
     $("#filtro-marcas").innerHTML = marcas.map((m) => {
-      const n = contar((p) => pasa(p, "marca") && p.marca === m);
+      const n = contar((p) => pasa(p, "marca") && p.marcas.includes(m));
       return `<label class="filtro__marca${!n && !estado.marcas.has(m) ? " filtro__marca--vacia" : ""}">
         <input type="checkbox" value="${escapar(m)}" ${estado.marcas.has(m) ? "checked" : ""}>
         <span>${escapar(m)}</span><span class="filtro__conteo">${n}</span>

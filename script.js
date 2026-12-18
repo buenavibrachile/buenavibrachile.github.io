@@ -57,10 +57,21 @@
       <text x="200" y="199" font-family="Fredoka, sans-serif" font-size="36" font-weight="600" fill="#dccbfb" text-anchor="middle">BV</text>
       <text x="200" y="285" font-family="DM Sans, sans-serif" font-size="20" fill="#9c8bbd" text-anchor="middle">Foto pronto</text>
     </svg>`);
+  // Respaldo: si falta la foto de un pack o grupo, usa las fotos de sus productos
+  const collage = (skus) => `<div class="visual-pack${skus.length === 3 ? " visual-pack--3" : ""}">${skus
+    .map((s) => `<img src="${BV.fotoUrl(s)}" alt="" loading="lazy" data-foto>`).join("")}</div>`;
   document.addEventListener("error", (e) => {
     const img = e.target;
     if (!(img instanceof HTMLImageElement)) return;
     if (img.hasAttribute("data-extra")) { img.closest("[data-miniatura]")?.remove(); return; }
+    const respaldo = img.dataset.respaldo;
+    if (respaldo) {
+      const skus = respaldo.split(",");
+      img.removeAttribute("data-respaldo");
+      if (skus.length === 1) { img.src = BV.fotoUrl(skus[0]); return; }
+      img.outerHTML = collage(skus);
+      return;
+    }
     if (img.hasAttribute("data-foto") && img.src !== marcador) img.src = marcador;
   }, true);
 
@@ -72,15 +83,16 @@
       <span class="gift__marca">BuenaVibra</span>
     </div>`;
 
+  // p puede ser producto, grupo, pack, variante de pack, set o gift card
   const visual = (p, { grande = false } = {}) => {
     if (p.esGift) return giftVisual(p);
-    if (p.esPack) {
-      return `<div class="visual-pack">${p.componentes
-        .map((c) => `<img src="${BV.fotoUrl(c.sku)}" alt="" loading="lazy" data-foto>`)
-        .join("")}</div>`;
-    }
-    return `<img src="${BV.fotoUrl(p.sku)}" alt="${escapar(p.nombre)}, ${escapar(p.formato)}" loading="${grande ? "eager" : "lazy"}" data-foto>`;
+    let sku = p.sku, respaldo = "";
+    if (p.esPack) { sku = p.variantes[0].sku; respaldo = p.variantes[0].componentes.map((c) => c.sku).join(","); }
+    else if (p.componentes) respaldo = p.componentes.map((c) => c.sku).join(",");
+    else if (p.esGrupo) respaldo = p.variantes[0].sku;
+    return `<img src="${BV.fotoUrl(sku)}" alt="${escapar(p.nombre)}" loading="${grande ? "eager" : "lazy"}" data-foto${respaldo ? ` data-respaldo="${escapar(respaldo)}"` : ""}>`;
   };
+  const precioTexto = (p) => `${p.desde ? "Desde " : ""}${precioCLP(p.precio)}`;
 
 
   /* ===== 5. CARRITO ===== */
@@ -121,7 +133,10 @@
 
   const totales = () => {
     const lineas = carro.items.map((it) => ({ ...it, p: productoDe(it.sku) })).filter((l) => l.p);
-    const subtotal = lineas.reduce((t, l) => t + l.p.precio * l.cant, 0);
+    const unidadesLista = lineas.flatMap((l) => Array(l.cant).fill(l.p));
+    const combo = BV.precioCombo(unidadesLista);
+    const subtotal = combo.subtotal;
+    const ahorro = combo.ahorro;
     const soloGift = lineas.length > 0 && lineas.every((l) => l.p.esGift);
     const opcion = ENTREGAS[carro.entrega];
     let envio = 0;
@@ -133,8 +148,9 @@
       envioTexto = precioCLP(envio);
     }
     const unidades = lineas.reduce((t, l) => t + l.cant, 0);
-    return { lineas, subtotal, envio, envioTexto, total: subtotal + envio, soloGift, unidades };
+    return { lineas, subtotal, ahorro, combo, envio, envioTexto, total: subtotal - ahorro + envio, soloGift, unidades };
   };
+  const textoCombos = (aplicados) => Object.entries(aplicados).map(([n, k]) => (k > 1 ? `${n} ×${k}` : n)).join(" · ");
 
   const actualizarContadores = () => {
     const { unidades } = totales();
@@ -147,14 +163,17 @@
     });
   };
 
-  // Sugerencia: si están los dos productos de un pack, ofrecer cambiarlos por el pack
-  const sugerenciaPack = () => {
-    const skus = new Set(carro.items.map((i) => i.sku));
-    for (const it of carro.items) {
-      const pk = productoDe(it.sku)?.pack;
-      if (pk && pk.stock > 0 && pk.componentes.every((c) => skus.has(c.sku))) return pk;
-    }
-    return null;
+  // Sugerencia: si queda un mini o un full size sin combinar, mostrar cuánto ahorraría sumando otro
+  const sugerenciaCombo = (t) => {
+    const reglas = BV.reglasUtiles();
+    const r2 = reglas.find((r) => r.mini === 2 && !r.full);
+    const rf = reglas.find((r) => r.mini === 1 && r.full === 1);
+    if (t.combo.minisSueltos === 1 && t.combo.fullsSueltos === 0 && r2)
+      return `Suma otro mini de cualquier aroma y llévate los dos por <strong>${precioCLP(r2.precio)}</strong>.`;
+    if (t.combo.fullsSueltos >= 1 && t.combo.minisSueltos === 0 && rf)
+      return `Suma un mini a tu full size y llévate ambos por <strong>${precioCLP(rf.precio)}</strong>.`;
+    if (t.combo.minisSueltos === 1 && t.combo.fullsSueltos >= 1) return ""; // ya se combinan solos
+    return "";
   };
 
   const opcionEntrega = (clave, o) => {
@@ -182,7 +201,7 @@
       return;
     }
 
-    const pk = sugerenciaPack();
+    const sugerencia = sugerenciaCombo(t);
     const conDelivery = carro.entrega === "copiapo" || carro.entrega === "paipote";
     const o = ENTREGAS[carro.entrega];
 
@@ -190,10 +209,10 @@
       <ul class="carrito__lista">
         ${t.lineas.map(({ p, cant }) => `
           <li class="linea">
-            <button class="linea__foto${p.esPack ? " linea__foto--pack" : ""}" type="button" data-ver="${escapar(p.sku)}" aria-label="Ver ${escapar(p.nombre)}">${visual(p)}</button>
+            <button class="linea__foto" type="button" data-ver="${escapar(p.sku)}" aria-label="Ver ${escapar(p.nombre)}">${visual(p)}</button>
             <div class="linea__info">
               <p class="linea__nombre">${escapar(p.nombre)}</p>
-              <p class="linea__detalle">${escapar(p.formato)}</p>
+              <p class="linea__detalle">${escapar([p.marca, p.formato].filter(Boolean).join(" · "))}</p>
               <div class="cantidad" role="group" aria-label="Cantidad de ${escapar(p.nombre)}">
                 <button type="button" data-restar="${escapar(p.sku)}" aria-label="Quitar una unidad">−</button>
                 <span>${cant}</span>
@@ -207,9 +226,12 @@
           </li>`).join("")}
       </ul>
 
-      ${pk ? `<div class="sugerencia">
-        <p>Tienes los dos productos del <strong>${escapar(pk.nombre)}</strong>. Llévalos como pack y ahorra ${precioCLP(pk.precioSuelto - pk.precio)}.</p>
-        <button class="btn btn--mini" type="button" data-cambiar-pack="${escapar(pk.sku)}">Cambiar a pack</button>
+      ${t.ahorro ? `<div class="combo-aplicado">
+        <p><strong>Precio combo aplicado:</strong> ${escapar(textoCombos(t.combo.aplicados))}. Ahorras ${precioCLP(t.ahorro)}.</p>
+      </div>` : ""}
+      ${sugerencia ? `<div class="sugerencia">
+        <p>${sugerencia}</p>
+        <a class="btn btn--mini" href="catalogo.html?categoria=aromas">Ver minis</a>
       </div>` : ""}
 
       ${t.soloGift ? `<div class="carrito__bloque">
@@ -249,6 +271,7 @@
     pie.innerHTML = `
       <dl class="resumen">
         <div><dt>Subtotal</dt><dd>${precioCLP(t.subtotal)}</dd></div>
+        ${t.ahorro ? `<div class="resumen__ahorro"><dt>Precio combo</dt><dd>−${precioCLP(t.ahorro)}</dd></div>` : ""}
         <div><dt>Entrega</dt><dd>${t.envioTexto}</dd></div>
         <div class="resumen__total"><dt>Total${carro.entrega === "otra" && !t.soloGift ? " (sin envío)" : ""}</dt><dd>${precioCLP(t.total)}</dd></div>
       </dl>
@@ -261,7 +284,7 @@
   const mensajePedido = () => {
     const t = totales();
     const lineas = t.lineas.map(({ p, cant }) => {
-      const detalle = p.esGift ? "Gift card digital" : p.esPack ? p.formato : [p.marca, p.formato].filter(Boolean).join(" · ");
+      const detalle = p.esGift ? "Gift card digital" : [p.marca, p.formato].filter(Boolean).join(" · ");
       return `• ${p.nombre} (${detalle}) x${cant} – ${precioCLP(p.precio * cant)} [${p.sku}]`;
     });
     const o = ENTREGAS[carro.entrega];
@@ -277,11 +300,12 @@
       ...lineas,
       "",
       `Subtotal: ${precioCLP(t.subtotal)}`,
+      t.ahorro ? `Precio combo (${textoCombos(t.combo.aplicados)}): −${precioCLP(t.ahorro)}` : null,
       `Entrega: ${entrega}`,
       `Total: ${precioCLP(t.total)}${carro.entrega === "otra" && !t.soloGift ? " + envío" : ""}`,
       `Pago: ${carro.pago === "efectivo" ? "Efectivo al retirar" : "Transferencia"}`,
       carro.nombre ? `Nombre: ${carro.nombre}` : "",
-    ].filter((l, i, arr) => !(l === "" && arr[i - 1] === ""));
+    ].filter((l) => l !== null).filter((l, i, arr) => !(l === "" && arr[i - 1] === ""));
     return BV.whatsappUrl(texto.join("\n").trim());
   };
 
@@ -290,19 +314,30 @@
     if (a) a.href = mensajePedido();
   };
 
-  const agregar = (sku, cant = 1, { abrir = false, silencioso = false } = {}) => {
-    const p = productoDe(sku);
-    if (!p) return false;
-    const linea = carro.items.find((i) => i.sku === sku);
-    const actual = linea ? linea.cant : 0;
-    const nueva = Math.min(p.stock, actual + cant);
-    if (nueva === actual) { avisar(`No quedan más unidades de ${p.nombre}`); return false; }
-    if (linea) linea.cant = nueva; else carro.items.push({ sku, cant: nueva });
+  // Agrega productos reales. Packs y sets agregan sus componentes; grupos abren la ficha para elegir.
+  const enCarro = (sku) => carro.items.find((i) => i.sku === sku)?.cant || 0;
+  const agregarVarios = (skus, nombre, { abrir = false, silencioso = false } = {}) => {
+    const cuenta = skus.reduce((o, s) => ((o[s] = (o[s] || 0) + 1), o), {});
+    const falta = Object.entries(cuenta).find(([s, n]) => !productoDe(s) || enCarro(s) + n > productoDe(s).stock);
+    if (falta) { avisar(`No quedan más unidades de ${productoDe(falta[0])?.nombre || "un producto"}`); return false; }
+    Object.entries(cuenta).forEach(([s, n]) => {
+      const l = carro.items.find((i) => i.sku === s);
+      if (l) l.cant += n; else carro.items.push({ sku: s, cant: n });
+    });
     guardar();
     dibujarCarrito();
     if (abrir) abrirCarrito();
-    else if (!silencioso) avisar(`${p.nombre} se agregó al carrito`, true);
+    else if (!silencioso) avisar(`${nombre} se agregó al carrito`, true);
     return true;
+  };
+  const agregar = (sku, cant = 1, opciones = {}) => {
+    let p = productoDe(sku);
+    if (!p) return false;
+    if (p.esGrupo || p.esSet) { abrirProducto(p.sku); return false; }
+    if (p.esPack) p = p.variantes[0];
+    const skus = p.componentes ? p.componentes.map((c) => c.sku) : [p.sku];
+    const nombre = p.padre ? `${p.padre.nombre} (${p.nombre.split(":")[0]})` : p.nombre;
+    return agregarVarios(Array.from({ length: cant }, () => skus).flat(), nombre, opciones);
   };
 
   const abrirCapa = (el) => {
@@ -354,23 +389,14 @@
   panelCarrito.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
-    const { sumar, restar, eliminar, cambiarPack } = b.dataset;
+    const { sumar, restar, eliminar } = b.dataset;
     if (sumar) { agregar(sumar, 1, { silencioso: true }); return; }
     if (restar) {
       const l = carro.items.find((i) => i.sku === restar);
       if (l) { l.cant -= 1; if (l.cant <= 0) carro.items = carro.items.filter((i) => i !== l); }
     }
     if (eliminar) carro.items = carro.items.filter((i) => i.sku !== eliminar);
-    if (cambiarPack) {
-      const pk = productoDe(cambiarPack);
-      pk.componentes.forEach((c) => {
-        const l = carro.items.find((i) => i.sku === c.sku);
-        if (l) { l.cant -= 1; if (l.cant <= 0) carro.items = carro.items.filter((i) => i !== l); }
-      });
-      const lp = carro.items.find((i) => i.sku === pk.sku);
-      if (lp) lp.cant = Math.min(pk.stock, lp.cant + 1); else carro.items.push({ sku: pk.sku, cant: 1 });
-    }
-    if (restar || eliminar || cambiarPack) { guardar(); dibujarCarrito(); }
+    if (restar || eliminar) { guardar(); dibujarCarrito(); }
   });
 
 
@@ -381,91 +407,169 @@
       <div class="ficha__contenido" id="ficha-contenido"></div>
     </div>`);
   const ficha = $("#ficha");
+  // Estado de la ficha abierta: producto, variante elegida, regla del set y lo seleccionado
+  let ef = null;
+
+  const miniaturas = (skus) => `<div class="ficha__miniaturas">
+      ${skus.map(([sku, n], i) => `
+        <button type="button" class="miniatura${i === 0 ? " activa" : ""}" data-miniatura aria-label="Foto ${i + 1}">
+          <img src="${BV.fotoUrl(sku, n)}" alt="" ${i === 0 ? "data-foto" : "data-extra"}>
+        </button>`).join("")}
+    </div>`;
+  const fotosDe = (sku) => Array.from({ length: CONFIG.fotosExtra + 1 }, (_, i) => [sku, i + 1]);
+
+  const chip = (atributo, valor, activo, texto, detalle = "") =>
+    `<button type="button" class="chip-opcion" ${atributo}="${escapar(valor)}" aria-pressed="${activo}">
+      <span>${texto}</span>${detalle ? `<small>${detalle}</small>` : ""}
+    </button>`;
+
+  const reglaActual = () => ef.item.reglas.find((r) => r.id === ef.regla) || ef.item.reglas[0];
+  const setCompleto = () => { const r = reglaActual(); return ef.selMini.length === r.mini && ef.selFull.length === r.full; };
+
+  const tiles = (lista, tipo, elegidos) => `<div class="tiles">${lista.map((x) => `
+      <button type="button" class="tile" data-elegir="${tipo}" data-sku="${escapar(x.sku)}" aria-pressed="${elegidos.includes(x.sku)}">
+        <span class="tile__foto">${visual(x)}</span>
+        <span class="tile__nombre">${escapar(x.nombre)}</span>
+        <span class="tile__detalle">${escapar(x.formato.split(" · ")[0])}</span>
+      </button>`).join("")}</div>`;
+
+  const dibujarFicha = () => {
+    const { item } = ef;
+    const sel = item.variantes ? item.variantes.find((v) => v.sku === ef.variante) || item.variantes[0] : null;
+    const compra = item.esSet ? null : sel || item; // lo que entra al carrito
+    ef.compra = compra;
+    const stockMax = compra ? compra.stock : 1;
+
+    // Galería
+    let galeria;
+    if (item.esSet) galeria = `<div class="ficha__principal" id="ficha-principal">${visual(item, { grande: true })}</div>${miniaturas(fotosDe(item.sku))}`;
+    else if (item.esGrupo) galeria = `<div class="ficha__principal" id="ficha-principal">${visual(sel, { grande: true })}</div>${miniaturas([...fotosDe(sel.sku), [item.sku, 1], [item.sku, 2]])}`;
+    else if (item.esPack) galeria = `<div class="ficha__principal" id="ficha-principal">${visual(sel, { grande: true })}</div>`;
+    else if (item.esGift) galeria = `<div class="ficha__principal" id="ficha-principal">${visual(item, { grande: true })}</div>`;
+    else galeria = `<div class="ficha__principal" id="ficha-principal">${visual(item, { grande: true })}</div>${miniaturas(fotosDe(item.sku))}`;
+
+    // Precio
+    let precio;
+    if (item.esSet) { const r = reglaActual(); precio = `${precioCLP(r.precio)} <s>${precioCLP(r.mini * BV.COMBOS.precioMini + r.full * BV.COMBOS.precioFull)}</s>`; }
+    else if (item.esPack) precio = `${precioCLP(sel.precio)}${sel.precioSuelto > sel.precio ? ` <s>${precioCLP(sel.precioSuelto)}</s> <span class="ficha__ahorro">Ahorras ${precioCLP(sel.precioSuelto - sel.precio)}</span>` : ""}`;
+    else precio = precioCLP(compra.precio);
+
+    // Selectores
+    let selector = "";
+    if (item.esGrupo) selector = `<div class="ficha__variantes"><h3>${escapar(item.etiquetaVariante || "Opción")}</h3>
+        <div class="chips">${item.variantes.map((v) => chip("data-variante", v.sku, v === sel, escapar(v.nombre), escapar(v.marca))).join("")}</div></div>`;
+    if (item.esPack && item.variantes.length > 1) selector = `<div class="ficha__variantes"><h3>Elige tu pack</h3>
+        <div class="chips">${item.variantes.map((v) => chip("data-variante", v.sku, v === sel, escapar(v.nombre), precioCLP(v.precio))).join("")}</div></div>`;
+    if (item.esSet) {
+      const r = reglaActual();
+      selector = `<div class="ficha__variantes"><h3>Tipo de set</h3>
+          <div class="chips">${item.reglas.map((x) => chip("data-regla", x.id, x === r, escapar(x.nombre), precioCLP(x.precio))).join("")}</div></div>
+        ${r.full ? `<div class="ficha__elegir"><h3>Elige ${r.full === 1 ? "tu full size" : r.full + " full size"} <span>${ef.selFull.length}/${r.full}</span></h3>${tiles(item.fulls, "full", ef.selFull)}</div>` : ""}
+        <div class="ficha__elegir"><h3>Elige ${r.mini === 1 ? "tu mini" : r.mini + " minis"} <span>${ef.selMini.length}/${r.mini}</span></h3>${tiles(item.minis, "mini", ef.selMini)}</div>`;
+    }
+
+    const detalles = item.esSet ? [] : [
+      compra.marca && !item.esGift ? ["Marca", compra.marca] : null,
+      ["Formato", item.esPack ? "Pack" : compra.formato],
+      compra.aroma ? ["Familia de aroma", AROMAS[compra.aroma]] : null,
+      !item.esGift ? ["Disponibles", compra.stock === 1 ? "Última unidad" : `${compra.stock} unidades`] : null,
+    ].filter(Boolean);
+
+    // Sugerencias: combinar o ver packs donde aparece
+    const reglas = BV.reglasUtiles();
+    const r2 = reglas.find((r) => r.mini === 2 && !r.full), rf = reglas.find((r) => r.mini === 1 && r.full === 1);
+    const pista = compra && compra.combo === "mini" ? [r2 && `2 minis por ${precioCLP(r2.precio)}`, rf && `full size + mini por ${precioCLP(rf.precio)}`].filter(Boolean).join(" · ")
+      : compra && compra.combo === "full" && rf ? `Súmale un mini y llévate ambos por ${precioCLP(rf.precio)}` : "";
+    const enPacks = compra && !item.esPack ? (compra.packs || []) : [];
+
+    const nombreVisible = item.esGrupo ? `${item.nombre}` : item.nombre;
+    $("#ficha-contenido").innerHTML = `
+      <div class="ficha__galeria${item.esPack ? " ficha__galeria--pack" : ""}">${galeria}</div>
+      <div class="ficha__info">
+        <p class="eyebrow">${escapar(item.esGrupo ? sel.marca : compra?.marca && !item.esGift && !item.esPack ? compra.marca : BV.CATEGORIAS[item.categoria] || "")}</p>
+        <h2 id="ficha-nombre">${escapar(nombreVisible)}</h2>
+        ${item.esGrupo ? `<p class="ficha__sub">${escapar(sel.nombre)}</p>` : ""}
+        ${item.esSet ? `<p class="ficha__texto">Combina minis de cualquier aroma o un full size con un mini. El precio combo se aplica solo en el carrito.</p>` : ""}
+        <p class="ficha__precio">${precio}</p>
+        ${selector}
+        ${item.esPack ? `<div class="ficha__incluye">
+          <h3>Incluye</h3>
+          <ul>${sel.componentes.map((c) => `<li><span>${escapar(c.nombre)}</span><span>${escapar(c.formato.split(" · ")[0])}</span></li>`).join("")}</ul>
+        </div>` : ""}
+        ${item.esGift ? `<p class="ficha__texto">Paga la gift card y te enviamos por WhatsApp una imagen lista para regalar, con un código único válido para una compra.</p>` : ""}
+        ${detalles.length ? `<dl class="ficha__datos">${detalles.map(([k, v]) => `<div><dt>${k}</dt><dd>${escapar(v)}</dd></div>`).join("")}</dl>` : ""}
+        ${pista ? `<button type="button" class="ficha__pack" data-ver="BV-SET-TRAVEL">Combínalo: ${pista}</button>` : ""}
+        ${enPacks.map((pk) => `<button type="button" class="ficha__pack" data-ver="${escapar(pk.sku)}">También en ${escapar(pk.nombre)}, ${pk.desde ? "desde " : ""}${precioCLP(pk.precio)}</button>`).join("")}
+        <div class="ficha__comprar">
+          ${item.esSet ? "" : `<div class="cantidad cantidad--grande" role="group" aria-label="Cantidad">
+            <button type="button" data-ficha-restar aria-label="Quitar una unidad">−</button>
+            <span id="ficha-cantidad">${ef.cantidad}</span>
+            <button type="button" data-ficha-sumar aria-label="Agregar una unidad" ${ef.cantidad >= stockMax ? "disabled" : ""}>+</button>
+          </div>`}
+          <button type="button" class="btn btn--lleno ficha__agregar" data-ficha-agregar ${item.esSet && !setCompleto() ? "disabled" : ""}>${item.esSet ? (setCompleto() ? "Agregar set al carrito" : "Elige tus productos") : "Agregar al carrito"}</button>
+        </div>
+        <p class="nota">Entregas en Copiapó y Paipote, retiro gratis o envíos vía Blue Express. Coordinamos todo por WhatsApp.</p>
+      </div>`;
+  };
 
   const abrirProducto = (sku) => {
     const p = productoDe(sku);
     if (!p) return;
+    let item = p, variante = null;
+    if (p.padre) { item = p.padre; variante = p.sku; }
+    else if (p.grupo) { item = p.grupo; variante = p.sku; }
+    else if (p.variantes) variante = p.variantes[0].sku;
     cerrarCapas();
     ultimoFoco = document.activeElement;
-
-    const fotos = p.esGift || p.esPack
-      ? ""
-      : `<div class="ficha__miniaturas">
-          ${Array.from({ length: CONFIG.fotosExtra + 1 }, (_, i) => `
-            <button type="button" class="miniatura${i === 0 ? " activa" : ""}" data-miniatura="${i + 1}" aria-label="Foto ${i + 1}">
-              <img src="${BV.fotoUrl(p.sku, i + 1)}" alt="" ${i === 0 ? "data-foto" : "data-extra"}>
-            </button>`).join("")}
-        </div>`;
-
-    const detalles = [
-      p.marca && !p.esGift ? ["Marca", p.marca] : null,
-      ["Formato", p.formato],
-      p.aroma ? ["Familia de aroma", AROMAS[p.aroma]] : null,
-      !p.esGift ? ["Disponibles", p.stock === 1 ? "Última unidad" : `${p.stock} unidades`] : null,
-    ].filter(Boolean);
-
-    $("#ficha-contenido").innerHTML = `
-      <div class="ficha__galeria${p.esPack ? " ficha__galeria--pack" : ""}">
-        <div class="ficha__principal" id="ficha-principal">${visual(p, { grande: true })}</div>
-        ${fotos}
-      </div>
-      <div class="ficha__info">
-        ${p.marca && !p.esGift ? `<p class="eyebrow">${escapar(p.marca)}</p>` : `<p class="eyebrow">${escapar(BV.CATEGORIAS[p.categoria] || "")}</p>`}
-        <h2 id="ficha-nombre">${escapar(p.nombre)}</h2>
-        <p class="ficha__precio">${precioCLP(p.precio)}${p.esPack ? ` <s>${precioCLP(p.precioSuelto)}</s> <span class="ficha__ahorro">Ahorras ${precioCLP(p.precioSuelto - p.precio)}</span>` : ""}</p>
-
-        ${p.esPack ? `<div class="ficha__incluye">
-          <h3>Incluye</h3>
-          <ul>${p.componentes.map((c) => `<li><span>${escapar(c.nombre)}</span><span>${escapar(c.formato.split(" · ")[0])}</span></li>`).join("")}</ul>
-        </div>` : ""}
-
-        ${p.esGift ? `<p class="ficha__texto">Paga la gift card y te enviamos por WhatsApp una imagen lista para regalar, con un código único válido para una compra.</p>` : ""}
-
-        <dl class="ficha__datos">
-          ${detalles.map(([k, v]) => `<div><dt>${k}</dt><dd>${escapar(v)}</dd></div>`).join("")}
-        </dl>
-
-        ${!p.esPack && p.pack ? `<button type="button" class="ficha__pack" data-ver="${escapar(p.pack.sku)}">También en ${escapar(p.pack.nombre)} por ${precioCLP(p.pack.precio)}</button>` : ""}
-
-        <div class="ficha__comprar">
-          <div class="cantidad cantidad--grande" role="group" aria-label="Cantidad">
-            <button type="button" data-ficha-restar aria-label="Quitar una unidad">−</button>
-            <span id="ficha-cantidad">1</span>
-            <button type="button" data-ficha-sumar aria-label="Agregar una unidad" ${p.stock <= 1 ? "disabled" : ""}>+</button>
-          </div>
-          <button type="button" class="btn btn--lleno ficha__agregar" data-ficha-agregar="${escapar(p.sku)}">Agregar al carrito</button>
-        </div>
-        <p class="nota">Entregas en Copiapó y Paipote, retiro gratis o envíos vía Blue Express. Coordinamos todo por WhatsApp.</p>
-      </div>`;
-
-    ficha.dataset.sku = p.sku;
-    ficha.dataset.cantidad = "1";
+    ef = { item, variante, regla: item.reglas?.[0].id, selMini: [], selFull: [], cantidad: 1 };
+    dibujarFicha();
     abrirCapa(ficha);
+    ficha.scrollTop = 0;
     setTimeout(() => $(".ficha__cerrar")?.focus(), 50);
   };
 
   ficha.addEventListener("click", (e) => {
+    if (!ef) return;
     const mini = e.target.closest("[data-miniatura]");
     if (mini) {
-      const img = mini.querySelector("img");
-      $("#ficha-principal img").src = img.src;
+      $("#ficha-principal img").src = mini.querySelector("img").src;
       ficha.querySelectorAll(".miniatura").forEach((m) => m.classList.toggle("activa", m === mini));
       return;
     }
-    const p = productoDe(ficha.dataset.sku);
-    if (!p) return;
-    let cant = Number(ficha.dataset.cantidad);
-    if (e.target.closest("[data-ficha-sumar]")) cant = Math.min(p.stock, cant + 1);
-    if (e.target.closest("[data-ficha-restar]")) cant = Math.max(1, cant - 1);
-    ficha.dataset.cantidad = cant;
-    $("#ficha-cantidad").textContent = cant;
-    const sumar = $("[data-ficha-sumar]", ficha);
-    if (sumar) sumar.disabled = cant >= p.stock;
+    const v = e.target.closest("[data-variante]");
+    if (v) { ef.variante = v.dataset.variante; ef.cantidad = 1; dibujarFicha(); return; }
+    const r = e.target.closest("[data-regla]");
+    if (r) { ef.regla = r.dataset.regla; ef.selMini = []; ef.selFull = []; dibujarFicha(); return; }
+    const t = e.target.closest("[data-elegir]");
+    if (t) {
+      const lista = t.dataset.elegir === "mini" ? ef.selMini : ef.selFull;
+      const limite = reglaActual()[t.dataset.elegir];
+      const i = lista.indexOf(t.dataset.sku);
+      if (i >= 0) lista.splice(i, 1);
+      else if (lista.length < limite) lista.push(t.dataset.sku);
+      else if (limite === 1) lista.splice(0, 1, t.dataset.sku);
+      else { avisar(`Ya elegiste ${limite}. Quita uno para cambiarlo.`); return; }
+      const y = ficha.scrollTop;
+      dibujarFicha();
+      ficha.scrollTop = y;
+      return;
+    }
+    if (e.target.closest("[data-ficha-sumar]") && ef.compra) { ef.cantidad = Math.min(ef.compra.stock, ef.cantidad + 1); dibujarFicha(); return; }
+    if (e.target.closest("[data-ficha-restar]")) { ef.cantidad = Math.max(1, ef.cantidad - 1); dibujarFicha(); return; }
 
     if (e.target.closest("[data-ficha-agregar]")) {
-      if (agregar(p.sku, cant, { silencioso: true })) {
+      let ok;
+      if (ef.item.esSet) {
+        if (!setCompleto()) return;
+        ok = agregarVarios([...ef.selFull, ...ef.selMini], "Tu set", { silencioso: true });
+        if (ok) { cerrarCapas(); avisar(`Tu set (${reglaActual().nombre}) se agregó al carrito`, true); }
+        return;
+      }
+      ok = agregar(ef.compra.sku, ef.cantidad, { silencioso: true });
+      if (ok) {
         cerrarCapas();
-        avisar(`${p.nombre} se agregó al carrito`, true);
+        const n = ef.item.esPack ? ef.item.nombre : ef.compra.nombre;
+        avisar(`${n} se agregó al carrito`, true);
       }
     }
   });
@@ -525,11 +629,12 @@
   // Datos listos: activa el carrito
   BV.cargarDatos().then(({ porSku }) => {
     indice = porSku;
-    carro.items = carro.items.filter((i) => indice[i.sku]).map((i) => ({ sku: i.sku, cant: Math.min(i.cant, indice[i.sku].stock) }));
+    const esUnidad = (x) => x && !x.variantes && !x.componentes && !x.esSet;
+    carro.items = carro.items.filter((i) => esUnidad(indice[i.sku])).map((i) => ({ sku: i.sku, cant: Math.min(i.cant, indice[i.sku].stock) }));
     guardar();
     dibujarCarrito();
   });
 
   // Para las demás páginas
-  window.BVUI = { abrirProducto, agregar, abrirCarrito, visual, observarRevelar, avisar };
+  window.BVUI = { abrirProducto, agregar, abrirCarrito, visual, precioTexto, observarRevelar, avisar };
 })();
