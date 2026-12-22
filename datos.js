@@ -58,6 +58,10 @@
     ["BV-BBW-TTW", "A Thousand Wishes", "Splash 236 ml · Full size", "Bath & Body Works", "aromas", "floral", 19990, 1, "full"],
     ["BV-BBW-ITS", "In the Stars", "Splash 236 ml · Full size", "Bath & Body Works", "aromas", "calido", 19990, 1, "full"],
     ["BV-BBW-ITN", "Into the Night", "Splash 236 ml · Full size", "Bath & Body Works", "aromas", "", 19990, 1, "full"],
+    ["BV-VS-PSS", "Pure Seduction Shimmer", "Shimmer mist 250 ml · Full size", "Victoria's Secret", "aromas", "frutal", 19990, 1, "full"],
+    ["BV-VS-VPS", "Velvet Petals Shimmer", "Shimmer mist 250 ml · Full size", "Victoria's Secret", "aromas", "", 19990, 1, "full"],
+    ["BV-VS-LSS", "Love Spell Shimmer", "Shimmer mist 250 ml · Full size", "Victoria's Secret", "aromas", "", 19990, 1, "full"],
+    ["BV-VS-CPS", "Coconut Passion Shimmer", "Shimmer mist 250 ml · Full size", "Victoria's Secret", "aromas", "", 19990, 1, "full"],
     ["SPL-001", "In the Stars", "Splash 75 ml · Travel size", "Bath & Body Works", "aromas", "calido", 8990, 1, "mini"],
     ["SPL-002", "Champagne Toast", "Splash 75 ml · Travel size", "Bath & Body Works", "aromas", "frutal", 8990, 1, "mini"],
     ["SPL-003", "Bright Christmas Morning", "Splash 75 ml · Travel size", "Bath & Body Works", "aromas", "", 8990, 1, "mini"],
@@ -72,6 +76,8 @@
     ["BC-002", "Japanese Cherry Blossom", "Body Cream 70 g · Travel size", "Bath & Body Works", "aromas", "floral", 8990, 1, "mini"],
     ["BC-003", "Champagne Toast", "Body Cream 70 g · Travel size", "Bath & Body Works", "aromas", "frutal", 8990, 1, "mini"],
     ["BC-004", "Into the Night", "Body Cream 70 g · Travel size", "Bath & Body Works", "aromas", "", 8990, 1, "mini"],
+    ["BC-005", "Into the Night", "Body Cream 226 g · Full size", "Bath & Body Works", "aromas", "", 20990, 1, ""],
+    ["BC-006", "In the Stars", "Body Cream 226 g · Full size", "Bath & Body Works", "aromas", "calido", 20990, 1, ""],
     // Zara: falta precio y stock. Cambia el 0 de stock cuando los tengas
     ["BV-ZAR-WMD", "Watch Me Dance", "Eau de parfum · Inspirado en La Bomba de Carolina Herrera", "Zara", "aromas", "", 0, 0, ""],
     ["BV-ZAR-APC", "Applejuice Crush", "Eau de parfum · Inspirado en Chance Eau Tendre de Chanel", "Zara", "aromas", "frutal", 0, 0, ""],
@@ -87,6 +93,9 @@
     ["BV-PAL-ROS-T", "Heavenly Hues", "Paleta de rostro · 6 tonos", "Trendy", "maquillaje", "", 4990, 1, ""],
     ["BV-LAB-VOL", "Labiales Voluminizadores", "Pack", "", "maquillaje", "", 4990, 2, ""],
     ["BV-FLA-GLI", "Glitter en Spray", "Spray", "Flamenco", "maquillaje", "", 3990, 1, ""],
+    ["BV-SHG-HUS", "Rubor Hush Hush", "Rubor líquido · Aplicador de esponja", "Sheglam", "maquillaje", "", 4990, 1, ""],
+    ["BV-SHG-LIL", "Rubor Lilac Dream", "Rubor líquido · Aplicador de esponja", "Sheglam", "maquillaje", "", 4990, 1, ""],
+    ["BV-SHG-CHE", "Rubor Chestnut Flush", "Rubor en barra", "Sheglam", "maquillaje", "", 4990, 1, ""],
     ["BV-UÑA-PON", "Uñas Press On", "Pack", "", "maquillaje", "", 4990, 5, ""],
     ["BV-MAU-BIK-S", "Bikini Floral", "Talla S", "Maui and Sons", "accesorios", "", 14990, 1, ""],
     ["BV-CAF-BIK-L-ROS", "Bikini Rosado", "Talla L", "Caffarena", "accesorios", "", 19990, 1, ""],
@@ -107,7 +116,7 @@
       formato: "Body mist 236–250 ml · Elige tu aroma",
       categoria: "aromas",
       etiquetaVariante: "Aroma",
-      variantes: ["BV-VS-PSD", "BV-VS-VBB", "BV-BBW-WTS", "BV-BBW-TTW", "BV-BBW-ITS", "BV-BBW-ITN"],
+      variantes: ["BV-VS-PSD", "BV-VS-PSS", "BV-VS-VBB", "BV-VS-VPS", "BV-VS-LSS", "BV-VS-CPS", "BV-BBW-WTS", "BV-BBW-TTW", "BV-BBW-ITS", "BV-BBW-ITN"],
     },
   ];
 
