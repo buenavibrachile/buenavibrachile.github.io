@@ -36,7 +36,8 @@
     (ignorar === "aroma" || !estado.aromas.size || p.aromas.some((a) => estado.aromas.has(a))) &&
     (ignorar === "marca" || !estado.marcas.size || p.marcas.some((m) => estado.marcas.has(m)));
 
-  const ordenar = (lista) => {
+  const ordenar = (lista) => ordenarBase(lista).sort((a, b) => (a.agotado ? 1 : 0) - (b.agotado ? 1 : 0));
+  const ordenarBase = (lista) => {
     const nombre = (a, b) => a.nombre.localeCompare(b.nombre, "es");
     const copia = [...lista];
     switch (estado.orden) {
@@ -51,6 +52,21 @@
 
   /* ===== 2. TARJETAS ===== */
   const tarjeta = (p) => {
+    if (p.agotado) {
+      const marcaA = p.marcas[0] || "";
+      const aviso = BV.whatsappUrl(`¡Hola! Vi que ${p.nombre}${marcaA ? " de " + marcaA : ""} está agotado. ¿Me avisas si vuelve a llegar?`);
+      return `<li class="tarjeta tarjeta--agotado">
+      <div class="tarjeta__foto">${BVUI.visual(p)}</div>
+      <span class="tarjeta__etiqueta tarjeta__etiqueta--agotado">Agotado</span>
+      <div class="tarjeta__info">
+        ${marcaA ? `<p class="tarjeta__marca">${escapar(marcaA)}</p>` : ""}
+        <h3 class="tarjeta__nombre">${escapar(p.nombre)}</h3>
+        <p class="tarjeta__formato">${escapar(p.formato)}</p>
+        <p class="tarjeta__precio">${BV.precioCLP(p.precio)}</p>
+        <a class="tarjeta__ver" href="${aviso}" target="_blank" rel="noopener">Avísame si vuelve</a>
+      </div>
+    </li>`;
+    }
     let etiqueta = "";
     if (p.esSet) etiqueta = `<span class="tarjeta__etiqueta tarjeta__etiqueta--pack">Precio combo</span>`;
     else if (p.esPack) etiqueta = `<span class="tarjeta__etiqueta tarjeta__etiqueta--pack">${p.variantes.length > 1 ? `Pack · ${p.variantes.length} opciones` : "Pack"}</span>`;
@@ -184,7 +200,7 @@
   // Abrir la ficha si llega con ?ver=SKU (ej. desde un link compartido)
   const verInicial = new URLSearchParams(location.search).get("ver");
   BV.cargarDatos().then((datos) => {
-    todos = datos.todos;
+    todos = [...datos.todos, ...(datos.agotados || [])];
     dibujar();
     if (verInicial) BVUI.abrirProducto(verInicial);
   });

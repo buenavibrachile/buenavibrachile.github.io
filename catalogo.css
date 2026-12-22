@@ -163,6 +163,12 @@
   pointer-events: none;
 }
 .tarjeta__etiqueta--pack { background: var(--uva); color: var(--blanco); }
+.tarjeta__etiqueta--agotado { background: var(--texto-suave); color: var(--blanco); }
+.tarjeta--agotado .tarjeta__foto { cursor: default; }
+.tarjeta--agotado .tarjeta__foto img { filter: grayscale(0.55); opacity: 0.6; }
+.tarjeta--agotado .tarjeta__nombre, .tarjeta--agotado .tarjeta__precio { color: var(--texto-suave); }
+.tarjeta--agotado .tarjeta__precio { text-decoration: line-through; }
+a.tarjeta__ver { text-align: center; text-decoration: none; }
 
 .tarjeta__info { display: flex; flex-direction: column; flex: 1; padding-top: 0.95rem; }
 .tarjeta__marca { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--texto-suave); }

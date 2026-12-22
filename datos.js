@@ -50,7 +50,7 @@
   };
 
   // sku | nombre | formato | marca | categoria | aroma | precio | stock | combo (mini / full / vacío)
-  // Stock 0 = no se muestra (sirve para dejar productos listos antes de publicarlos)
+  // Stock 0 con precio = aparece como "Agotado". Precio 0 = no se muestra (sirve para dejar productos listos antes de publicarlos)
   const PRODUCTOS = [
     ["BV-VS-PSD", "Pure Seduction", "Splash 250 ml · Full size", "Victoria's Secret", "aromas", "frutal", 19990, 1, "full"],
     ["BV-VS-VBB", "Vibrant Breeze", "Splash 250 ml · Full size", "Victoria's Secret", "aromas", "", 19990, 1, "full"],
@@ -236,6 +236,12 @@
       } catch (e) { console.warn("No se pudo leer el CSV de productos; se usa la lista local.", e); }
     }
 
+    // Agotados: stock 0 pero con precio. Se muestran en el catálogo como "Agotado" (no se pueden comprar).
+    // Con precio 0 el producto queda oculto (sirve para dejarlo listo antes de publicarlo).
+    const enGrupo = new Set(GRUPOS.flatMap((g) => g.variantes));
+    const agotados = productos
+      .filter((p) => p.stock <= 0 && p.precio > 0 && !enGrupo.has(p.sku))
+      .map((p) => ({ ...p, agotado: true, orden: 900 + p.orden }));
     productos = productos.filter((p) => p.stock > 0 && p.precio > 0);
     const porSku = Object.fromEntries(productos.map((p) => [p.sku, p]));
 
@@ -312,7 +318,7 @@
     const todos = [set, ...grupos, ...packs, ...productos.filter((p) => !p.oculto), ...gifts].filter(Boolean);
     const indice = Object.fromEntries([set, ...grupos, ...packs, ...productos, ...gifts].filter(Boolean).map((p) => [p.sku, p]));
     packs.forEach((pk) => pk.variantes.forEach((v) => { indice[v.sku] = v; }));
-    return { todos, porSku: indice, productos };
+    return { todos, porSku: indice, productos, agotados };
   };
 
   window.BV = {
