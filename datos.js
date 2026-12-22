@@ -55,7 +55,7 @@
     ["BV-VS-PSD", "Pure Seduction", "Splash 250 ml · Full size", "Victoria's Secret", "aromas", "frutal", 19990, 1, "full"],
     ["BV-VS-VBB", "Vibrant Breeze", "Splash 250 ml · Full size", "Victoria's Secret", "aromas", "", 19990, 1, "full"],
     ["BV-BBW-WTS", "Snow White", "Splash 236 ml · Full size", "Bath & Body Works", "aromas", "", 19990, 1, "full"],
-    ["BV-BBW-TTW", "A Thousand Wishes", "Splash 236 ml · Full size", "Bath & Body Works", "aromas", "floral", 19990, 1, "full"],
+    ["BV-BBW-TTW", "A Thousand Wishes", "Splash 236 ml · Full size", "Bath & Body Works", "aromas", "floral", 19990, 0, "full"],
     ["BV-BBW-ITS", "In the Stars", "Splash 236 ml · Full size", "Bath & Body Works", "aromas", "calido", 19990, 1, "full"],
     ["BV-BBW-ITN", "Into the Night", "Splash 236 ml · Full size", "Bath & Body Works", "aromas", "", 19990, 1, "full"],
     ["BV-VS-PSS", "Pure Seduction Shimmer", "Shimmer mist 250 ml · Full size", "Victoria's Secret", "aromas", "frutal", 19990, 1, "full"],
@@ -63,11 +63,11 @@
     ["BV-VS-LSS", "Love Spell Shimmer", "Shimmer mist 250 ml · Full size", "Victoria's Secret", "aromas", "", 19990, 1, "full"],
     ["BV-VS-CPS", "Coconut Passion Shimmer", "Shimmer mist 250 ml · Full size", "Victoria's Secret", "aromas", "", 19990, 1, "full"],
     ["SPL-001", "In the Stars", "Splash 75 ml · Travel size", "Bath & Body Works", "aromas", "calido", 8990, 1, "mini"],
-    ["SPL-002", "Champagne Toast", "Splash 75 ml · Travel size", "Bath & Body Works", "aromas", "frutal", 8990, 1, "mini"],
-    ["SPL-003", "Bright Christmas Morning", "Splash 75 ml · Travel size", "Bath & Body Works", "aromas", "", 8990, 1, "mini"],
+    ["SPL-002", "Champagne Toast", "Splash 75 ml · Travel size", "Bath & Body Works", "aromas", "frutal", 8990, 0, "mini"],
+    ["SPL-003", "Bright Christmas Morning", "Splash 75 ml · Travel size", "Bath & Body Works", "aromas", "", 8990, 0, "mini"],
     ["SPL-004", "Warm Butter Cookie", "Splash 75 ml · Travel size", "Bath & Body Works", "aromas", "dulce", 8990, 1, "mini"],
     ["SPL-005", "Into the Night", "Splash 75 ml · Travel size", "Bath & Body Works", "aromas", "", 8990, 1, "mini"],
-    ["SPL-006", "A Thousand Wishes", "Splash 75 ml · Travel size", "Bath & Body Works", "aromas", "floral", 8990, 1, "mini"],
+    ["SPL-006", "A Thousand Wishes", "Splash 75 ml · Travel size", "Bath & Body Works", "aromas", "floral", 8990, 0, "mini"],
     ["SPL-007", "Winter Candy Apple", "Splash 75 ml · Travel size", "Bath & Body Works", "aromas", "frutal", 8990, 1, "mini"],
     ["BW-001", "Into the Night", "Body Wash 88 ml · Travel size", "Bath & Body Works", "aromas", "", 8990, 1, "mini"],
     ["BW-002", "Japanese Cherry Blossom", "Body Wash 88 ml · Travel size", "Bath & Body Works", "aromas", "floral", 8990, 1, "mini"],
@@ -88,9 +88,9 @@
     ["BV-FLA-SHS", "Champú en Seco", "Spray 200 ml · Cuidado capilar", "Flamenco", "aromas", "", 5990, 1, ""],
     ["BV-PAL-MIN", "Paleta Mini Rosas", "Paleta", "", "maquillaje", "", 4990, 2, ""],
     ["BV-PAL-ROS", "Shades of Roses", "Paleta de sombras", "BeBella", "maquillaje", "", 4990, 1, ""],
-    ["BV-PAL-COL", "Colourful Eyeshadow", "Paleta de sombras · 16 tonos", "Flamenco", "maquillaje", "", 4990, 1, ""],
-    ["BV-PAL-SHI", "Shine Bright", "Paleta de sombras · 15 tonos", "Amor Us", "maquillaje", "", 4990, 1, ""],
-    ["BV-PAL-ROS-T", "Heavenly Hues", "Paleta de rostro · 6 tonos", "Trendy", "maquillaje", "", 4990, 1, ""],
+    ["BV-PAL-COL", "Colourful Eyeshadow", "Paleta de sombras · 16 tonos", "Flamenco", "maquillaje", "", 4990, 0, ""],
+    ["BV-PAL-SHI", "Shine Bright", "Paleta de sombras · 15 tonos", "Amor Us", "maquillaje", "", 4990, 0, ""],
+    ["BV-PAL-ROS-T", "Heavenly Hues", "Paleta de rostro · 6 tonos", "Trendy", "maquillaje", "", 4990, 0, ""],
     ["BV-LAB-VOL", "Labiales Voluminizadores", "Pack", "", "maquillaje", "", 4990, 2, ""],
     ["BV-FLA-GLI", "Glitter en Spray", "Spray", "Flamenco", "maquillaje", "", 3990, 1, ""],
     ["BV-SHG-HUS", "Rubor Hush Hush", "Rubor líquido · Aplicador de esponja", "Sheglam", "maquillaje", "", 4990, 1, ""],
@@ -113,10 +113,10 @@
     {
       sku: "BV-SPL-FULL",
       nombre: "Splash full size",
-      formato: "Body mist 236–250 ml · Elige tu aroma",
+      formato: "Bath & Body Works · Body mist 236 ml · Elige tu aroma",
       categoria: "aromas",
       etiquetaVariante: "Aroma",
-      variantes: ["BV-VS-PSD", "BV-VS-PSS", "BV-VS-VBB", "BV-VS-VPS", "BV-VS-LSS", "BV-VS-CPS", "BV-BBW-WTS", "BV-BBW-TTW", "BV-BBW-ITS", "BV-BBW-ITN"],
+      variantes: ["BV-BBW-WTS", "BV-BBW-TTW", "BV-BBW-ITS", "BV-BBW-ITN"],
     },
   ];
 
@@ -238,11 +238,27 @@
 
     // Agotados: stock 0 pero con precio. Se muestran en el catálogo como "Agotado" (no se pueden comprar).
     // Con precio 0 el producto queda oculto (sirve para dejarlo listo antes de publicarlo).
-    const enGrupo = new Set(GRUPOS.flatMap((g) => g.variantes));
     const agotados = productos
-      .filter((p) => p.stock <= 0 && p.precio > 0 && !enGrupo.has(p.sku))
+      .filter((p) => p.stock <= 0 && p.precio > 0)
       .map((p) => ({ ...p, agotado: true, orden: 900 + p.orden }));
+    // Packs agotados: todas sus opciones tienen algún producto sin stock
+    const conPrecio = Object.fromEntries(productos.filter((p) => p.precio > 0).map((p) => [p.sku, p]));
+    PACKS.forEach((pk, i) => {
+      const opciones = pk.variantes.map((v) => v.componentes.map((s) => conPrecio[s]));
+      if (opciones.some((partes) => partes.some((x) => !x))) return; // le falta algún producto: no se muestra
+      if (opciones.some((partes) => partes.every((x) => x.stock > 0))) return; // aún tiene una opción disponible
+      const comps = opciones.flat();
+      agotados.push({
+        sku: pk.variantes[0].sku, nombre: pk.nombre, categoria: "packs",
+        formato: pk.variantes.map((v) => v.nombre.split(":")[0]).join(", "),
+        marca: comps[0].marca, marcas: unicos(comps.map((x) => x.marca)), aromas: unicos(comps.map((x) => x.aroma)),
+        componentes: opciones[0], precio: Math.min(...opciones.map((o) => precioCombo(o).total)),
+        stock: 0, agotado: true, orden: 850 + i,
+      });
+    });
     productos = productos.filter((p) => p.stock > 0 && p.precio > 0);
+    // Victoria's Secret va primero en el catálogo, cada aroma en su propia tarjeta
+    productos.forEach((p) => { if (p.marca === "Victoria's Secret") p.orden = -400 + p.orden; });
     const porSku = Object.fromEntries(productos.map((p) => [p.sku, p]));
 
     // Grupos (un producto con variantes)
