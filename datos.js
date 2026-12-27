@@ -81,28 +81,33 @@
     // Zara: falta precio y stock. Cambia el 0 de stock cuando los tengas
     ["BV-ZAR-WMD", "Watch Me Dance", "Eau de parfum · Inspirado en La Bomba de Carolina Herrera", "Zara", "aromas", "", 23990, 1, ""],
     ["BV-ZAR-APC", "Applejuice Crush", "Eau de parfum · Inspirado en Chance Eau Tendre de Chanel", "Zara", "aromas", "frutal", 16990, 1, ""],
-    ["BV-PRF-MIN-N", "Mini Perfume Naranjo", "Perfume mini", "", "aromas", "", 4990, 3, ""],
-    ["BV-PRF-MIN-V", "Mini Perfume Violeta", "Perfume mini", "", "aromas", "", 4990, 2, ""],
-    ["BV-PRF-MIN-R", "Mini Perfume Rosado", "Perfume mini", "", "aromas", "", 4990, 2, ""],
-    ["BV-PRF-MIN-B", "Mini Perfume Blanco", "Perfume mini", "", "aromas", "", 4990, 1, ""],
-    ["BV-FLA-SHS", "Champú en Seco", "Spray 200 ml · Cuidado capilar", "Flamenco", "aromas", "", 5990, 1, ""],
-    ["BV-PAL-MIN", "Paleta Mini Rosas", "Paleta", "", "maquillaje", "", 4990, 2, ""],
+    ["BV-PRF-MIN-N", "Mini Perfume Naranjo", "Perfume mini en tubo", "", "aromas", "", 4990, 3, ""],
+    ["BV-PRF-MIN-V", "Mini Perfume Violeta", "Perfume mini en tubo", "", "aromas", "", 4990, 2, ""],
+    ["BV-PRF-MIN-R", "Mini Perfume Rosado", "Perfume mini en tubo", "", "aromas", "", 4990, 2, ""],
+    ["BV-PRF-MIN-B", "Mini Perfume Blanco", "Perfume mini en tubo", "", "aromas", "", 4990, 1, ""],
+    ["BV-FLA-SHS", "Shampoo en Seco", "Spray 200 ml · Cuidado capilar", "Flamenco", "aromas", "", 5990, 1, ""],
+    ["BV-PAL-MIN", "Pastels Rose", "Paleta de sombras · 9 tonos · 9 g", "Luckylily", "maquillaje", "", 4990, 1, ""], // Prueba de demanda: vencida (09/2024), NO se despacha. Se puede agregar al carrito; por WhatsApp se avisa que no quedan
+    ["BV-PAL-MNT", "Pastels Mint", "Paleta de sombras · 9 tonos · 9 g", "Luckylily", "maquillaje", "", 4990, 1, ""], // Prueba de demanda, igual que Pastels Rose
     ["BV-PAL-ROS", "Shades of Roses", "Paleta de sombras", "BeBella", "maquillaje", "", 4990, 1, ""],
     ["BV-PAL-COL", "Colourful Eyeshadow", "Paleta de sombras · 16 tonos", "Flamenco", "maquillaje", "", 4990, 0, ""],
     ["BV-PAL-SHI", "Shine Bright", "Paleta de sombras · 15 tonos", "Amor Us", "maquillaje", "", 4990, 0, ""],
     ["BV-PAL-ROS-T", "Heavenly Hues", "Paleta de rostro · 6 tonos", "Trendy", "maquillaje", "", 4990, 0, ""],
-    ["BV-LAB-VOL", "Labiales Voluminizadores", "Pack", "", "maquillaje", "", 4990, 2, ""],
+    ["BV-MAX-LAB-VOL", "Voluminizador de Labios", "Gloss con colágeno activo · 2,7 ml", "Max Belle", "maquillaje", "", 4990, 2, ""],
     ["BV-FLA-GLI", "Glitter en Spray", "Spray", "Flamenco", "maquillaje", "", 3990, 1, ""],
     ["BV-SHG-HUS", "Rubor Hush Hush", "Rubor líquido · Aplicador de esponja", "Sheglam", "maquillaje", "", 4990, 1, ""],
     ["BV-SHG-LIL", "Rubor Lilac Dream", "Rubor líquido · Aplicador de esponja", "Sheglam", "maquillaje", "", 4990, 1, ""],
     ["BV-SHG-CHE", "Rubor Chestnut Flush", "Rubor en barra", "Sheglam", "maquillaje", "", 4990, 1, ""],
-    ["BV-UÑA-PON", "Uñas Press On", "Pack", "", "maquillaje", "", 4990, 5, ""],
+    ["BV-FLA-UNA-01", "Uñas Press On Aurora Cristal", "Uñas press on · 30 uñas · Adhesivo incluido", "Flamenco", "maquillaje", "", 4990, 1, ""],
+    ["BV-FLA-UNA-02", "Uñas Press On Aurora Brillo", "Uñas press on · 30 uñas · Adhesivo incluido", "Flamenco", "maquillaje", "", 4990, 1, ""],
+    ["BV-FLA-UNA-03", "Uñas Press On Nude Champaña", "Uñas press on · 30 uñas · Adhesivo incluido", "Flamenco", "maquillaje", "", 4990, 1, ""],
+    ["BV-FLA-UNA-04", "Uñas Press On Nude Diamante", "Uñas press on · 30 uñas · Adhesivo incluido", "Flamenco", "maquillaje", "", 4990, 1, ""],
+    ["BV-FLA-UNA-05", "Uñas Press On Chrome Pistacho", "Uñas press on · 30 uñas · Adhesivo incluido", "Flamenco", "maquillaje", "", 4990, 1, ""],
     ["BV-MAU-BIK-S", "Bikini Floral", "Talla S", "Maui and Sons", "accesorios", "", 14990, 1, ""],
     ["BV-CAF-BIK-L-ROS", "Bikini Rosado", "Talla L", "Caffarena", "accesorios", "", 19990, 1, ""],
     ["BV-CAF-BIK-M-AZU", "Bikini Azul", "Talla M", "Caffarena", "accesorios", "", 19990, 1, ""],
-    ["BV-BUB-ORG-M-NEG", "Talla M · Negro", "Organizador de equipaje · 35 x 25 x 9,5 cm · 12 L · 2 compartimentos", "Bubba", "accesorios", "", 14990, 1, ""],
-    ["BV-BUB-ORG-M-CAM", "Talla M · Camel", "Organizador de equipaje · 35 x 25 x 9,5 cm · 12 L · 2 compartimentos", "Bubba", "accesorios", "", 14990, 1, ""],
-    ["BV-BUB-ORG-S-CAM", "Talla S · Camel", "Organizador de equipaje · 25 x 17,5 x 9,5 cm · 4,2 L · 1 compartimento", "Bubba", "accesorios", "", 12990, 1, ""],
+    ["BV-BUB-ORG-M-NEG", "Organizador de equipaje M Negro", "Organizador de equipaje · 35 x 25 x 9,5 cm · 12 L · 2 compartimentos", "Bubba", "accesorios", "", 14990, 1, ""],
+    ["BV-BUB-ORG-M-CAM", "Organizador de equipaje M Camel", "Organizador de equipaje · 35 x 25 x 9,5 cm · 12 L · 2 compartimentos", "Bubba", "accesorios", "", 14990, 1, ""],
+    ["BV-BUB-ORG-S-CAM", "Organizador de equipaje S Camel", "Organizador de equipaje · 25 x 17,5 x 9,5 cm · 4,2 L · 1 compartimento", "Bubba", "accesorios", "", 12990, 1, ""],
     ["BV-BUB-MUD-ROJ", "Mudador Mom Ruby Red", "Mudador portátil · 21 x 32 x 2,5 cm · 1 L", "Bubba", "accesorios", "", 19990, 1, ""],
     ["BV-BUB-STR-ROS", "Shoulder Strap Nude", "Strap para bolso · Durazno y coral", "Bubba", "accesorios", "", 12990, 2, ""],
     ["BV-BUB-STR-ROJ", "Shoulder Strap Moss", "Strap para bolso · Verde y rosado", "Bubba", "accesorios", "", 12990, 1, ""],
@@ -120,6 +125,7 @@
       formato: "Bubbaluu · Spray 250 ml · Protección UV y anti-frizz · Elige tu color",
       categoria: "aromas",
       etiquetaVariante: "Color",
+      separadas: true,
       variantes: ["BV-BBL-TER-ROJ", "BV-BBL-TER-FUC", "BV-BBL-TER-MOR"],
     },
     {
@@ -128,16 +134,154 @@
       formato: "Bubba · Talla S o M · Malla lateral y cierre de compresión · Poliéster",
       categoria: "accesorios",
       etiquetaVariante: "Talla y color",
+      separadas: true,
       variantes: ["BV-BUB-ORG-M-NEG", "BV-BUB-ORG-M-CAM", "BV-BUB-ORG-S-CAM"],
+    },
+    {
+      // separadas: cada diseño se ve como su propia tarjeta en el catálogo, y en la ficha se puede cambiar entre diseños
+      sku: "BV-FLA-UNA",
+      nombre: "Uñas Press On",
+      formato: "Flamenco · 30 uñas · Adhesivo incluido · Elige tu diseño",
+      categoria: "maquillaje",
+      etiquetaVariante: "Diseño",
+      separadas: true,
+      variantes: ["BV-FLA-UNA-01", "BV-FLA-UNA-02", "BV-FLA-UNA-03", "BV-FLA-UNA-04", "BV-FLA-UNA-05"],
+    },
+    {
+      sku: "BV-PAL-LUC",
+      nombre: "Paleta Pastels",
+      formato: "Luckylily · Paleta de sombras · 9 tonos · 9 g · Elige tu color",
+      categoria: "maquillaje",
+      etiquetaVariante: "Color",
+      separadas: true,
+      variantes: ["BV-PAL-MIN", "BV-PAL-MNT"],
+    },
+    {
+      sku: "BV-VS-SPL",
+      nombre: "Splash full size",
+      formato: "Victoria's Secret · Splash 250 ml · Elige tu aroma",
+      categoria: "aromas",
+      etiquetaVariante: "Aroma",
+      separadas: true,
+      variantes: ["BV-VS-PSD", "BV-VS-VBB"],
+    },
+    {
+      sku: "BV-VS-SHM",
+      nombre: "Shimmer mist full size",
+      formato: "Victoria's Secret · Shimmer mist 250 ml con brillo · Elige tu aroma",
+      categoria: "aromas",
+      etiquetaVariante: "Aroma",
+      separadas: true,
+      variantes: ["BV-VS-PSS", "BV-VS-VPS", "BV-VS-LSS", "BV-VS-CPS"],
+    },
+    {
+      sku: "BV-BBW-SPL-FULL",
+      nombre: "Splash full size",
+      formato: "Bath & Body Works · Splash 236 ml · Full size · Elige tu aroma",
+      categoria: "aromas",
+      etiquetaVariante: "Aroma",
+      separadas: true,
+      variantes: ["BV-BBW-WTS", "BV-BBW-TTW", "BV-BBW-ITS", "BV-BBW-ITN"],
+    },
+    {
+      sku: "BV-BBW-SPL-TRV",
+      nombre: "Splash travel size",
+      formato: "Bath & Body Works · Splash 75 ml · Travel size · Elige tu aroma",
+      categoria: "aromas",
+      etiquetaVariante: "Aroma",
+      separadas: true,
+      variantes: ["SPL-001", "SPL-002", "SPL-003", "SPL-004", "SPL-005", "SPL-006", "SPL-007"],
+    },
+    {
+      sku: "BV-BBW-BW-TRV",
+      nombre: "Body wash travel size",
+      formato: "Bath & Body Works · Body wash 88 ml · Travel size · Elige tu aroma",
+      categoria: "aromas",
+      etiquetaVariante: "Aroma",
+      separadas: true,
+      variantes: ["BW-001", "BW-002"],
+    },
+    {
+      sku: "BV-BBW-BC-TRV",
+      nombre: "Body cream travel size",
+      formato: "Bath & Body Works · Body cream 70 g · Travel size · Elige tu aroma",
+      categoria: "aromas",
+      etiquetaVariante: "Aroma",
+      separadas: true,
+      variantes: ["BC-001", "BC-002", "BC-003", "BC-004"],
+    },
+    {
+      sku: "BV-BBW-BC-FULL",
+      nombre: "Body cream full size",
+      formato: "Bath & Body Works · Body cream 226 g · Full size · Elige tu aroma",
+      categoria: "aromas",
+      etiquetaVariante: "Aroma",
+      separadas: true,
+      variantes: ["BC-005", "BC-006"],
+    },
+    {
+      sku: "BV-PRF-MIN",
+      nombre: "Mini perfume en tubo",
+      formato: "Perfume mini en tubo · Elige tu color",
+      categoria: "aromas",
+      etiquetaVariante: "Color",
+      separadas: true,
+      variantes: ["BV-PRF-MIN-N", "BV-PRF-MIN-V", "BV-PRF-MIN-R", "BV-PRF-MIN-B"],
+    },
+    {
+      sku: "BV-SHG-RUB-LIQ",
+      nombre: "Rubor líquido",
+      formato: "Sheglam · Rubor líquido con aplicador de esponja · Elige tu tono",
+      categoria: "maquillaje",
+      etiquetaVariante: "Tono",
+      separadas: true,
+      variantes: ["BV-SHG-HUS", "BV-SHG-LIL"],
+    },
+    {
+      sku: "BV-CAF-BIK",
+      nombre: "Bikini",
+      formato: "Caffarena · Bikini · Elige color y talla",
+      categoria: "accesorios",
+      etiquetaVariante: "Color y talla",
+      separadas: true,
+      variantes: ["BV-CAF-BIK-L-ROS", "BV-CAF-BIK-M-AZU"],
+    },
+    {
+      sku: "BV-BUB-STR",
+      nombre: "Shoulder strap",
+      formato: "Bubba · Strap para bolso · Elige tu diseño",
+      categoria: "accesorios",
+      etiquetaVariante: "Diseño",
+      separadas: true,
+      variantes: ["BV-BUB-STR-ROS", "BV-BUB-STR-ROJ"],
     },
   ];
 
+
+  // Descripción y modo de uso que se muestran en la ficha (por SKU del producto o de su grupo)
+  const INFO = {
+    "BV-FLA-UNA": {
+      texto: "Set de 30 uñas press on en ABS, numeradas para elegir el tamaño de cada dedo. Diseño en tendencia con acabado natural. Incluye adhesivo duradero y preparador.",
+      pasos: [
+        "Limpia las uñas con el preparador incluido.",
+        "Elige el tamaño de cada uña: el número está en la cara interior.",
+        "El lado con número va hacia afuera y el lado más delgado, hacia la cutícula.",
+        "Retira el plástico de un lado del adhesivo y pégalo en tu uña.",
+        "Retira el plástico del otro lado y presiona la uña por 15 segundos.",
+        "Evita el contacto con agua por al menos 2 horas.",
+      ],
+      retiro: "Sumerge los dedos en agua tibia por al menos 5 minutos y despega los bordes con cuidado para no dañar la uña natural.",
+      precauciones: "Solo uso externo. Suspende su uso si hay reacción alérgica. Guarda en un lugar limpio y seco, lejos del calor y del sol directo. Mantener fuera del alcance de niños.",
+    },
+  };
+
   // Packs del mismo aroma. Cada pack es un producto con variantes (dúo, trío…).
-  // El precio sale solo de las reglas de COMBOS; la foto de cada variante es img/productos/SKU-de-la-variante.jpg
+  // El precio sale solo de las reglas de COMBOS, salvo que la variante tenga "precio" fijo (se aplica solo en el carrito al juntar sus componentes); la foto de cada variante es img/productos/SKU-de-la-variante.jpg
   const PACKS = [
     { sku: "BV-PK-ITN", nombre: "Pack Into the Night", variantes: [
       { sku: "BV-PK-ITN-3", nombre: "Trío: splash + body wash + crema", componentes: ["SPL-005", "BW-001", "BC-004"] },
       { sku: "BV-PK-ITN-2", nombre: "Dúo: splash + body wash", componentes: ["SPL-005", "BW-001"] },
+      { sku: "BV-PK-ITN-FULL", nombre: "Full size: splash 236 ml + crema 226 g", componentes: ["BV-BBW-ITN", "BC-005"], precio: 39990 },
     ] },
     { sku: "BV-PK-JCB", nombre: "Pack Japanese Cherry Blossom", variantes: [
       { sku: "BV-PK-JCB-3", nombre: "Trío: body wash + lotion + crema", componentes: ["BW-002", "BL-001", "BC-002"] },
@@ -171,10 +315,26 @@
   const reglasUtiles = () => COMBOS.reglas.filter((r) => r.precio < sueltoDe(r));
 
   // Calcula el mejor precio de una lista de productos (con repeticiones si hay más de una unidad)
+  // Packs con precio fijo: si el carrito tiene todos sus componentes, se cobra el precio del pack
+  const FIJOS = PACKS.flatMap((pk) => pk.variantes.filter((v) => v.precio).map((v) => ({ ...v, etiqueta: `${pk.nombre} ${v.nombre.split(":")[0].toLowerCase()}` })));
   const precioCombo = (lista) => {
     const subtotal = lista.reduce((t, p) => t + p.precio, 0);
-    const M = lista.filter((p) => p.combo === "mini").length;
-    const F = lista.filter((p) => p.combo === "full").length;
+    let resto = [...lista], ahorroFijo = 0;
+    const aplicadosFijos = {};
+    FIJOS.forEach((f) => {
+      for (;;) {
+        const idx = [];
+        const ok = f.componentes.every((sku) => { const i = resto.findIndex((p, k) => p.sku === sku && !idx.includes(k)); if (i < 0) return false; idx.push(i); return true; });
+        if (!ok) break;
+        const suelto = idx.reduce((t, i) => t + resto[i].precio, 0);
+        if (f.precio >= suelto) break;
+        ahorroFijo += suelto - f.precio;
+        aplicadosFijos[f.etiqueta] = (aplicadosFijos[f.etiqueta] || 0) + 1;
+        resto = resto.filter((_, k) => !idx.includes(k));
+      }
+    });
+    const M = resto.filter((p) => p.combo === "mini").length;
+    const F = resto.filter((p) => p.combo === "full").length;
     const reglas = reglasUtiles();
     const memo = {};
     const mejor = (f, m) => {
@@ -191,9 +351,9 @@
     };
     const { costo, usadas } = mejor(F, M);
     const sinCombo = F * COMBOS.precioFull + M * COMBOS.precioMini;
-    const ahorro = Math.max(0, sinCombo - costo);
+    const ahorro = Math.max(0, sinCombo - costo) + ahorroFijo;
     // Resumen: { "2 minis": 1, "Full size + mini": 1 }
-    const aplicados = usadas.reduce((o, r) => ((o[r.nombre] = (o[r.nombre] || 0) + 1), o), {});
+    const aplicados = usadas.reduce((o, r) => ((o[r.nombre] = (o[r.nombre] || 0) + 1), o), { ...aplicadosFijos });
     return { subtotal, total: subtotal - ahorro, ahorro, aplicados, minisSueltos: M - usadas.reduce((t, r) => t + r.mini, 0), fullsSueltos: F - usadas.reduce((t, r) => t + r.full, 0) };
   };
 
@@ -284,9 +444,9 @@
         precio: Math.min(...variantes.map((v) => v.precio)),
         desde: new Set(variantes.map((v) => v.precio)).size > 1,
         stock: variantes.reduce((t, v) => t + v.stock, 0),
-        esGrupo: true, orden: -200 + i,
+        esGrupo: true, separadas: !!g.separadas, orden: -200 + i,
       };
-      variantes.forEach((v) => { v.grupo = grupo; v.oculto = true; });
+      variantes.forEach((v) => { v.grupo = grupo; v.oculto = !g.separadas; });
       return grupo;
     }).filter(Boolean);
 
@@ -343,7 +503,7 @@
     }));
 
     // "todos" = lo que se muestra como tarjeta; "porSku" = todo lo que se puede abrir o comprar
-    const todos = [set, ...grupos, ...packs, ...productos.filter((p) => !p.oculto), ...gifts].filter(Boolean);
+    const todos = [set, ...grupos.filter((g) => !g.separadas), ...packs, ...productos.filter((p) => !p.oculto), ...gifts].filter(Boolean);
     const indice = Object.fromEntries([set, ...grupos, ...packs, ...productos, ...gifts].filter(Boolean).map((p) => [p.sku, p]));
     packs.forEach((pk) => pk.variantes.forEach((v) => { indice[v.sku] = v; }));
     return { todos, porSku: indice, productos, agotados };
@@ -378,7 +538,7 @@
   ];
 
   window.BV = {
-    CONFIG, CATEGORIAS, AROMAS, ENTREGAS, HORARIO, COMBOS, LANZAMIENTOS, UNICOS, TEMPORADA, VERANO, VIAJE, DUPES,
+    CONFIG, CATEGORIAS, AROMAS, ENTREGAS, HORARIO, COMBOS, LANZAMIENTOS, UNICOS, TEMPORADA, VERANO, VIAJE, DUPES, INFO,
     precioCLP, escapar, precioCombo, reglasUtiles,
     cargarDatos: () => (promesa ||= cargar()),
     fotoUrl: (sku, n = 1) => `${CONFIG.carpetaFotos}${encodeURIComponent(sku)}${n > 1 ? "_" + n : ""}${CONFIG.extensionFoto}`,

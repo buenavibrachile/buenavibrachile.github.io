@@ -98,6 +98,14 @@
   });
 
 
+
+  /* Cinta de marcas: se duplica la lista para que el desplazamiento sea continuo */
+  const pista = document.querySelector(".firma__pista");
+  if (pista && !pista.dataset.duplicada) {
+    [...pista.children].forEach((a) => { const c = a.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.tabIndex = -1; pista.appendChild(c); });
+    pista.dataset.duplicada = "1";
+  }
+
   BV.cargarDatos().then(({ todos, porSku, productos }) => {
 
     /* ===== 3. CINTA DE MARCAS ===== */

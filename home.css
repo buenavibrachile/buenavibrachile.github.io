@@ -593,3 +593,15 @@ svg[viewBox="0 0 32 32"] path { fill: none; stroke: currentColor; stroke-width: 
   .viaje__grilla { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 64%; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -1.25rem; padding: 2.4rem 1.25rem 1rem; scrollbar-width: none; }
   .etiqueta-viaje { scroll-snap-align: start; } .etiqueta-viaje:nth-child(even) { margin-top: 0; }
 }
+
+.firma img[alt="Flamenco"], .firma img[alt="Luckylily"] { height: 1.05rem; }
+.firma img[alt="Zara"] { height: 1.6rem; }
+@media (min-width: 701px) and (max-width: 1150px) { .firma img[alt="Flamenco"], .firma img[alt="Luckylily"] { height: .75rem; } .firma img[alt="Zara"], .firma img[alt="Bubbaluu"] { height: 1.15rem; } }
+
+/* Cinta de logos: se desplaza sola y en bucle (caben todas las marcas, sin importar cuántas sean) */
+.firma__logos { justify-content: flex-start; overflow: hidden; max-width: none; -webkit-mask: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); padding: .3rem 0; }
+.firma__pista { display: flex; align-items: center; gap: clamp(2.4rem, 4vw, 4rem); width: max-content; padding-right: clamp(2.4rem, 4vw, 4rem); animation: cinta-marcas 55s linear infinite; }
+.firma__logos:hover .firma__pista, .firma__logos:focus-within .firma__pista { animation-play-state: paused; }
+@keyframes cinta-marcas { to { transform: translateX(-50%); } }
+@media (max-width: 700px) { .firma__logos { overflow: hidden; padding: .3rem 0; } .firma__pista { animation-duration: 40s; gap: 2.2rem; padding-right: 2.2rem; } }
+@media (prefers-reduced-motion: reduce) { .firma__pista { animation: none; } .firma__logos { overflow-x: auto; } }

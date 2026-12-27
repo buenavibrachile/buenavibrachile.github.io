@@ -500,6 +500,11 @@
         </div>` : ""}
         ${item.esGift ? `<p class="ficha__texto">Paga la gift card y recibe por WhatsApp una imagen lista para regalar, con un código único válido para una compra.</p>` : ""}
         ${(() => { const d = (BV.DUPES || {})[compra?.sku || item.sku]; return d ? `<div class="ficha__dupe"><img src="${d.foto}" alt="${escapar(d.nombre)} de ${escapar(d.marca)}, perfume de referencia" loading="lazy"><div><p class="ficha__dupe-k">Inspirado en</p><p class="ficha__dupe-v">${escapar(d.nombre)}</p><p class="ficha__dupe-m">${escapar(d.marca)}</p></div><p class="ficha__dupe-nota">Producto ${escapar(compra?.marca || item.marca || "")} original. La imagen es referencial del perfume que lo inspira.</p></div>` : ""; })()}
+        ${(() => { const I = BV.INFO || {}; const d = I[compra?.sku] || I[item.sku] || I[compra?.grupo?.sku]; return d ? `<div class="ficha__descripcion">
+          ${d.texto ? `<p class="ficha__texto">${escapar(d.texto)}</p>` : ""}
+          ${d.pasos ? `<details class="ficha__plegable"><summary>Modo de uso</summary><ol>${d.pasos.map((x) => `<li>${escapar(x)}</li>`).join("")}</ol>${d.retiro ? `<p><strong>Para retirarlas:</strong> ${escapar(d.retiro)}</p>` : ""}</details>` : ""}
+          ${d.precauciones ? `<details class="ficha__plegable"><summary>Precauciones</summary><p>${escapar(d.precauciones)}</p></details>` : ""}
+        </div>` : ""; })()}
         ${detalles.length ? `<dl class="ficha__datos">${detalles.map(([k, v]) => `<div><dt>${k}</dt><dd>${escapar(v)}</dd></div>`).join("")}</dl>` : ""}
         ${pista ? `<button type="button" class="ficha__pack" data-ver="BV-SET-TRAVEL">Combínalo: ${pista}</button>` : ""}
         ${enPacks.map((pk) => `<button type="button" class="ficha__pack" data-ver="${escapar(pk.sku)}">También en ${escapar(pk.nombre)}, ${pk.desde ? "desde " : ""}${precioCLP(pk.precio)}</button>`).join("")}

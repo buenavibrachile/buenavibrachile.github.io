@@ -1158,3 +1158,16 @@ h1, h2, h3 { font-weight: 600; }
 .ficha__dupe-v { font-family: var(--fuente); font-size: 1.05rem; font-weight: 600; color: var(--uva); }
 .ficha__dupe-m { font-size: .8rem; color: var(--texto-suave); }
 .ficha__dupe-nota { grid-column: 1 / -1; font-size: .72rem; color: var(--texto-suave); }
+
+/* Descripción y modo de uso en la ficha */
+.ficha__descripcion { margin: .4rem 0 1rem; }
+.ficha__descripcion .ficha__texto { margin-bottom: .6rem; }
+.ficha__plegable { border-top: 1px solid rgba(74,44,110,.12); padding: .55rem 0; }
+.ficha__plegable:last-child { border-bottom: 1px solid rgba(74,44,110,.12); }
+.ficha__plegable summary { cursor: pointer; font-weight: 600; font-size: .9rem; color: var(--uva); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.ficha__plegable summary::-webkit-details-marker { display: none; }
+.ficha__plegable summary::after { content: "+"; font-size: 1.1rem; font-weight: 400; transition: transform .2s; }
+.ficha__plegable[open] summary::after { transform: rotate(45deg); }
+.ficha__plegable ol { margin: .5rem 0 .4rem 1.1rem; padding: 0; font-size: .86rem; line-height: 1.5; }
+.ficha__plegable li { margin-bottom: .2rem; }
+.ficha__plegable p { margin: .4rem 0 0; font-size: .86rem; line-height: 1.5; }

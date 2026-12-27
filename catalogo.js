@@ -70,8 +70,9 @@
     let etiqueta = "";
     if (p.esSet) etiqueta = `<span class="tarjeta__etiqueta tarjeta__etiqueta--pack">Precio combo</span>`;
     else if (p.esPack) etiqueta = `<span class="tarjeta__etiqueta tarjeta__etiqueta--pack">${p.variantes.length > 1 ? `Pack · ${p.variantes.length} opciones` : "Pack"}</span>`;
-    else if (p.esGrupo) etiqueta = `<span class="tarjeta__etiqueta">${p.variantes.length} ${/color/i.test(p.etiquetaVariante || "") && !/talla/i.test(p.etiquetaVariante) ? "colores" : "opciones"}</span>`;
+    else if (p.esGrupo) etiqueta = `<span class="tarjeta__etiqueta">${p.variantes.length} ${palabraVariantes(p)}</span>`;
     else if (BVUI.esUnico(p)) etiqueta = BVUI.sello(p);
+    else if (p.grupo?.separadas && p.grupo.variantes.length > 1) etiqueta = `<span class="tarjeta__etiqueta">${p.grupo.variantes.length} ${palabraVariantes(p.grupo)}</span>`;
     const marca = p.esGift ? "" : p.marcas.length > 1 ? "Varias marcas" : p.marcas[0] || "";
 
     return `<li class="tarjeta${p.esPack || p.esSet ? " tarjeta--pack" : ""}${p.esGift ? " tarjeta--gift" : ""}">
@@ -81,7 +82,7 @@
         ${marca ? `<p class="tarjeta__marca">${escapar(marca)}</p>` : ""}
         <h3 class="tarjeta__nombre">${escapar(p.nombre)}</h3>
         <p class="tarjeta__formato">${escapar(p.formato)}</p>
-        ${p.esGrupo ? muestras(p) : ""}
+        ${p.esGrupo ? muestras(p) : p.grupo?.separadas && p.grupo.variantes.length > 1 ? muestras(p.grupo, p.sku, false) : ""}
         <p class="tarjeta__precio">${BVUI.precioTexto(p)}</p>
         <button type="button" class="tarjeta__ver" data-ver="${escapar(p.sku)}">Ver</button>
       </div>
@@ -89,17 +90,19 @@
   };
 
 
+  const palabraVariantes = (g) => ({ aroma: "aromas", color: "colores", "diseño": "diseños", tono: "tonos" })[(g.etiquetaVariante || "").toLowerCase()] || "opciones";
+
   // Miniaturas de cada variante en la tarjeta (se ven sin abrir el producto)
-  const nombreVariante = (g, v) => v.nombre.replace(/^(Termoprotector|Organizador de equipaje)\s*/i, "").trim() || v.nombre;
-  const muestras = (g) => `<ul class="muestras" aria-label="${escapar(g.etiquetaVariante || "Opciones")} disponibles">${g.variantes.map((v, i) => `
-      <li><button type="button" class="muestra${i === 0 ? " muestra--activa" : ""}" data-ver="${escapar(v.sku)}" data-foto-variante="${escapar(BV.fotoUrl(v.sku))}" aria-label="Ver ${escapar(g.nombre)} ${escapar(nombreVariante(g, v))}" title="${escapar(nombreVariante(g, v))}">
-        <img src="${escapar(BV.fotoUrl(v.sku))}" alt="" loading="lazy">${(v.nombre.match(/Talla (\w+)/) || [])[1] ? `<span class="muestra__talla" aria-hidden="true">${v.nombre.match(/Talla (\w+)/)[1]}</span>` : ""}</button></li>`).join("")}
+  const nombreVariante = (g, v) => v.nombre.replace(/^(Termoprotector|Organizador de equipaje|Uñas Press On|Mini Perfume|Rubor|Bikini|Shoulder Strap)\s*/i, "").trim() || v.nombre;
+  const muestras = (g, activa = g.variantes[0].sku, cambia = true) => `<ul class="muestras"${cambia ? "" : ' data-fija'} aria-label="${escapar(g.etiquetaVariante || "Opciones")} disponibles">${g.variantes.map((v, i) => `
+      <li><button type="button" class="muestra${v.sku === activa ? " muestra--activa" : ""}" data-ver="${escapar(v.sku)}" data-foto-variante="${escapar(BV.fotoUrl(v.sku))}" aria-label="Ver ${escapar(g.nombre)} ${escapar(nombreVariante(g, v))}" title="${escapar(nombreVariante(g, v))}">
+        <img src="${escapar(BV.fotoUrl(v.sku))}" alt="" loading="lazy" onerror="this.remove()">${(v.nombre.match(/Talla (\w+)/) || [])[1] ? `<span class="muestra__talla" aria-hidden="true">${v.nombre.match(/Talla (\w+)/)[1]}</span>` : ""}</button></li>`).join("")}
     </ul>`;
 
   // Al pasar por una miniatura, la foto de la tarjeta cambia a esa variante
   const verMuestra = (e) => {
     const m = e.target.closest?.(".muestra");
-    if (!m) return;
+    if (!m || m.closest(".muestras")?.hasAttribute("data-fija")) return;
     const tarjeta = m.closest(".tarjeta"), img = tarjeta?.querySelector(".tarjeta__foto img");
     if (!img) return;
     img.src = m.dataset.fotoVariante;
@@ -136,7 +139,7 @@
   };
 
   /* Pills de marcas con logo (img/marcas/<marca>-mono.webp); las marcas sin logo van con su nombre */
-  const LOGOS = { "Bath & Body Works": "bath-and-body-works", "Victoria's Secret": "victorias-secret", "Sheglam": "sheglam", "Bubba": "bubba", "Beauty Creations": "beauty-creations", "Caffarena": "caffarena", "Maui and Sons": "maui-and-sons" };
+  const LOGOS = { "Bath & Body Works": "bath-and-body-works", "Victoria's Secret": "victorias-secret", "Sheglam": "sheglam", "Bubba": "bubba", "Beauty Creations": "beauty-creations", "Caffarena": "caffarena", "Maui and Sons": "maui-and-sons", "Flamenco": "flamenco", "Zara": "zara", "Luckylily": "luckylily", "Bubbaluu": "bubbaluu" };
   const dibujarMarcas = () => {
     const caja = $("#marcas-pills");
     if (!caja) return;
