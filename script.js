@@ -90,7 +90,9 @@
     if (p.esPack) { sku = p.variantes[0].sku; respaldo = p.variantes[0].componentes.map((c) => c.sku).join(","); }
     else if (p.componentes) respaldo = p.componentes.map((c) => c.sku).join(",");
     else if (p.esGrupo) respaldo = p.variantes[0].sku;
-    return `<img src="${BV.fotoUrl(sku)}" alt="${escapar(p.nombre)}" loading="${grande ? "eager" : "lazy"}" data-foto${respaldo ? ` data-respaldo="${escapar(respaldo)}"` : ""}>`;
+    const marcaAlt = p.marca && p.marca !== "BuenaVibra" ? p.marca : (p.marcas || []).filter((m) => m !== "BuenaVibra")[0] || "";
+    const alt = [p.nombre + (marcaAlt ? ` de ${marcaAlt}` : ""), p.formato].filter(Boolean).join(", ");
+    return `<img src="${BV.fotoUrl(sku)}" alt="${escapar(alt)}" loading="${grande ? "eager" : "lazy"}" data-foto${respaldo ? ` data-respaldo="${escapar(respaldo)}"` : ""}>`;
   };
   const precioTexto = (p) => `${p.desde ? "Desde " : ""}${precioCLP(p.precio)}`;
 
@@ -250,7 +252,7 @@
           <span>Ciudad de destino</span>
           <input type="text" id="ciudad" value="${escapar(carro.ciudad)}" placeholder="Ej: La Serena" autocomplete="address-level2">
         </label>` : ""}
-        ${carro.entrega === "retiro" ? `<p class="nota">¿Prefieres Uber? Lo coordinas y pagas tú, nos indicas el vehículo y le entregamos tu pedido.</p>` : ""}
+        ${carro.entrega === "retiro" ? `<p class="nota">¿Prefieres Uber? Lo coordinas y pagas tú; avisa los datos del vehículo y se le entrega tu pedido.</p>` : ""}
         <p class="nota">${HORARIO}. Delivery con 24 h de anticipación. Todo se coordina por WhatsApp.</p>
       </div>`}
 
@@ -260,7 +262,7 @@
           <label class="chip-radio"><input type="radio" name="pago" value="transferencia" ${carro.pago === "transferencia" ? "checked" : ""}><span>Transferencia</span></label>
           ${carro.entrega === "retiro" && !t.soloGift ? `<label class="chip-radio"><input type="radio" name="pago" value="efectivo" ${carro.pago === "efectivo" ? "checked" : ""}><span>Efectivo al retirar</span></label>` : ""}
         </div>
-        <p class="nota">Entregamos una vez pagado el total.${carro.entrega === "retiro" ? " Si pagas en efectivo, avísanos antes." : " Los envíos requieren pago previo."}</p>
+        <p class="nota">Se entrega una vez pagado el total.${carro.entrega === "retiro" ? " Si pagas en efectivo, avisa antes." : " Los envíos requieren pago previo."}</p>
       </div>
 
       <label class="campo">
@@ -413,7 +415,7 @@
   const miniaturas = (skus) => `<div class="ficha__miniaturas">
       ${skus.map(([sku, n], i) => `
         <button type="button" class="miniatura${i === 0 ? " activa" : ""}" data-miniatura aria-label="Foto ${i + 1}">
-          <img src="${BV.fotoUrl(sku, n)}" alt="" ${i === 0 ? "data-foto" : "data-extra"}>
+          <img src="${BV.fotoUrl(sku, n)}" alt="${escapar((ef?.item?.nombre || "Producto") + " – foto " + (i + 1))}" ${i === 0 ? "data-foto" : "data-extra"}>
         </button>`).join("")}
     </div>`;
   const fotosDe = (sku) => Array.from({ length: CONFIG.fotosExtra + 1 }, (_, i) => [sku, i + 1]);
@@ -472,7 +474,7 @@
       compra.marca && !item.esGift ? ["Marca", compra.marca] : null,
       ["Formato", item.esPack ? "Pack" : compra.formato],
       compra.aroma ? ["Familia de aroma", AROMAS[compra.aroma]] : null,
-      !item.esGift ? ["Disponibles", compra.stock === 1 ? "Última unidad" : `${compra.stock} unidades`] : null,
+      !item.esGift ? ["Disponibles", compra.stock === 1 ? "1 unidad" : `${compra.stock} unidades`] : null,
     ].filter(Boolean);
 
     // Sugerencias: combinar o ver packs donde aparece
@@ -496,7 +498,8 @@
           <h3>Incluye</h3>
           <ul>${sel.componentes.map((c) => `<li><span>${escapar(c.nombre)}</span><span>${escapar(c.formato.split(" · ")[0])}</span></li>`).join("")}</ul>
         </div>` : ""}
-        ${item.esGift ? `<p class="ficha__texto">Paga la gift card y te enviamos por WhatsApp una imagen lista para regalar, con un código único válido para una compra.</p>` : ""}
+        ${item.esGift ? `<p class="ficha__texto">Paga la gift card y recibe por WhatsApp una imagen lista para regalar, con un código único válido para una compra.</p>` : ""}
+        ${(() => { const d = (BV.DUPES || {})[compra?.sku || item.sku]; return d ? `<div class="ficha__dupe"><img src="${d.foto}" alt="${escapar(d.nombre)} de ${escapar(d.marca)}, perfume de referencia" loading="lazy"><div><p class="ficha__dupe-k">Inspirado en</p><p class="ficha__dupe-v">${escapar(d.nombre)}</p><p class="ficha__dupe-m">${escapar(d.marca)}</p></div><p class="ficha__dupe-nota">Producto ${escapar(compra?.marca || item.marca || "")} original. La imagen es referencial del perfume que lo inspira.</p></div>` : ""; })()}
         ${detalles.length ? `<dl class="ficha__datos">${detalles.map(([k, v]) => `<div><dt>${k}</dt><dd>${escapar(v)}</dd></div>`).join("")}</dl>` : ""}
         ${pista ? `<button type="button" class="ficha__pack" data-ver="BV-SET-TRAVEL">Combínalo: ${pista}</button>` : ""}
         ${enPacks.map((pk) => `<button type="button" class="ficha__pack" data-ver="${escapar(pk.sku)}">También en ${escapar(pk.nombre)}, ${pk.desde ? "desde " : ""}${precioCLP(pk.precio)}</button>`).join("")}
@@ -508,7 +511,7 @@
           </div>`}
           <button type="button" class="btn btn--lleno ficha__agregar" data-ficha-agregar ${item.esSet && !setCompleto() ? "disabled" : ""}>${item.esSet ? (setCompleto() ? "Agregar set al carrito" : "Elige tus productos") : "Agregar al carrito"}</button>
         </div>
-        <p class="nota">Entregas en Copiapó y Paipote, retiro gratis o envíos vía Blue Express. Coordinamos todo por WhatsApp.</p>
+        <p class="nota">Entregas en Copiapó y Paipote, retiro gratis o envíos vía Blue Express. Todo se coordina por WhatsApp.</p>
       </div>`;
   };
 
@@ -636,5 +639,15 @@
   });
 
   // Para las demás páginas
-  window.BVUI = { abrirProducto, agregar, abrirCarrito, visual, precioTexto, observarRevelar, avisar };
+  // Distintivos de tarjeta: "Pieza única" y la ampolletita de temporada
+  const esUnico = (p) => (BV.UNICOS || []).includes(p.sku) || (p.variantes || []).some((v) => (BV.UNICOS || []).includes(v.sku));
+  const esTemporada = (p) => (BV.TEMPORADA || []).includes(p.sku) || (p.variantes || []).some((v) => (BV.TEMPORADA || []).includes(v.sku));
+  const esVerano = (p) => (BV.VERANO || []).includes(p.sku) || (p.variantes || []).some((v) => (BV.VERANO || []).includes(v.sku));
+  const SOL = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6"/><path d="M16 3v4 M16 25v4 M3 16h4 M25 16h4 M6.8 6.8l2.8 2.8 M22.4 22.4l2.8 2.8 M6.8 25.2l2.8-2.8 M22.4 9.6l2.8-2.8"/></svg>';
+  const foco = (p) => esTemporada(p)
+    ? '<span class="foco-temporada" title="Edición Navidad" aria-label="Edición Navidad"><img src="img/foco.webp" alt=""></span>'
+    : esVerano(p) ? `<span class="sol-temporada" title="Temporada de verano" aria-label="Temporada de verano">${SOL}</span>` : "";
+  const sello = (p) => esUnico(p) ? '<span class="sello-unico">✦ Pieza única</span>' : "";
+
+  window.BVUI = { abrirProducto, agregar, abrirCarrito, visual, precioTexto, observarRevelar, avisar, esUnico, esTemporada, foco, sello };
 })();

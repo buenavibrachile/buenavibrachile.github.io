@@ -79,8 +79,8 @@
     ["BC-005", "Into the Night", "Body Cream 226 g · Full size", "Bath & Body Works", "aromas", "", 20990, 1, ""],
     ["BC-006", "In the Stars", "Body Cream 226 g · Full size", "Bath & Body Works", "aromas", "calido", 20990, 1, ""],
     // Zara: falta precio y stock. Cambia el 0 de stock cuando los tengas
-    ["BV-ZAR-WMD", "Watch Me Dance", "Eau de parfum · Inspirado en La Bomba de Carolina Herrera", "Zara", "aromas", "", 0, 0, ""],
-    ["BV-ZAR-APC", "Applejuice Crush", "Eau de parfum · Inspirado en Chance Eau Tendre de Chanel", "Zara", "aromas", "frutal", 0, 0, ""],
+    ["BV-ZAR-WMD", "Watch Me Dance", "Eau de parfum · Inspirado en La Bomba de Carolina Herrera", "Zara", "aromas", "", 23990, 1, ""],
+    ["BV-ZAR-APC", "Applejuice Crush", "Eau de parfum · Inspirado en Chance Eau Tendre de Chanel", "Zara", "aromas", "frutal", 16990, 1, ""],
     ["BV-PRF-MIN-N", "Mini Perfume Naranjo", "Perfume mini", "", "aromas", "", 4990, 3, ""],
     ["BV-PRF-MIN-V", "Mini Perfume Violeta", "Perfume mini", "", "aromas", "", 4990, 2, ""],
     ["BV-PRF-MIN-R", "Mini Perfume Rosado", "Perfume mini", "", "aromas", "", 4990, 2, ""],
@@ -100,23 +100,35 @@
     ["BV-MAU-BIK-S", "Bikini Floral", "Talla S", "Maui and Sons", "accesorios", "", 14990, 1, ""],
     ["BV-CAF-BIK-L-ROS", "Bikini Rosado", "Talla L", "Caffarena", "accesorios", "", 19990, 1, ""],
     ["BV-CAF-BIK-M-AZU", "Bikini Azul", "Talla M", "Caffarena", "accesorios", "", 19990, 1, ""],
-    ["BV-BUB-BOL-CAF", "Bolsa Organizadora Café", "Bolso", "Buba", "accesorios", "", 14990, 2, ""],
-    ["BV-BUB-BOL-MED", "Bolsa Organizadora Mediana", "Bolso", "Buba", "accesorios", "", 12990, 1, ""],
-    ["BV-BUB-MUD-ROJ", "Mudador Rojo", "Accesorio", "Buba", "accesorios", "", 12990, 1, ""],
-    ["BV-BUB-STR-ROS", "Shoulder Strap Nude", "Strap para bolso · Durazno y coral", "Buba", "accesorios", "", 12990, 2, ""],
-    ["BV-BUB-STR-ROJ", "Shoulder Strap Moss", "Strap para bolso · Verde y rosado", "Buba", "accesorios", "", 12990, 1, ""],
-    ["BV-BUB-MPD-AZU", "Mouse Pad Azul", "Accesorio", "Buba", "accesorios", "", 6990, 1, ""],
+    ["BV-BUB-ORG-M-NEG", "Talla M · Negro", "Organizador de equipaje · 35 x 25 x 9,5 cm · 12 L · 2 compartimentos", "Bubba", "accesorios", "", 14990, 1, ""],
+    ["BV-BUB-ORG-M-CAM", "Talla M · Camel", "Organizador de equipaje · 35 x 25 x 9,5 cm · 12 L · 2 compartimentos", "Bubba", "accesorios", "", 14990, 1, ""],
+    ["BV-BUB-ORG-S-CAM", "Talla S · Camel", "Organizador de equipaje · 25 x 17,5 x 9,5 cm · 4,2 L · 1 compartimento", "Bubba", "accesorios", "", 12990, 1, ""],
+    ["BV-BUB-MUD-ROJ", "Mudador Mom Ruby Red", "Mudador portátil · 21 x 32 x 2,5 cm · 1 L", "Bubba", "accesorios", "", 19990, 1, ""],
+    ["BV-BUB-STR-ROS", "Shoulder Strap Nude", "Strap para bolso · Durazno y coral", "Bubba", "accesorios", "", 12990, 2, ""],
+    ["BV-BUB-STR-ROJ", "Shoulder Strap Moss", "Strap para bolso · Verde y rosado", "Bubba", "accesorios", "", 12990, 1, ""],
+    ["BV-BUB-MPD-AZU", "Mouse Pad Azul", "Accesorio", "Bubba", "accesorios", "", 6990, 1, ""],
+    ["BV-BBL-TER-ROJ", "Termoprotector Rojo", "Spray 250 ml · Cuidado capilar", "Bubbaluu", "aromas", "", 8990, 1, ""],
+    ["BV-BBL-TER-FUC", "Termoprotector Fucsia", "Spray 250 ml · Cuidado capilar", "Bubbaluu", "aromas", "", 8990, 1, ""],
+    ["BV-BBL-TER-MOR", "Termoprotector Morado", "Spray 250 ml · Cuidado capilar", "Bubbaluu", "aromas", "", 8990, 1, ""],
   ];
 
   // Un solo producto en el catálogo, donde se elige la variante (cada variante es un SKU de arriba)
   const GRUPOS = [
     {
-      sku: "BV-SPL-FULL",
-      nombre: "Splash full size",
-      formato: "Bath & Body Works · Body mist 236 ml · Elige tu aroma",
+      sku: "BV-BBL-TER",
+      nombre: "Termoprotector capilar",
+      formato: "Bubbaluu · Spray 250 ml · Protección UV y anti-frizz · Elige tu color",
       categoria: "aromas",
-      etiquetaVariante: "Aroma",
-      variantes: ["BV-BBW-WTS", "BV-BBW-TTW", "BV-BBW-ITS", "BV-BBW-ITN"],
+      etiquetaVariante: "Color",
+      variantes: ["BV-BBL-TER-ROJ", "BV-BBL-TER-FUC", "BV-BBL-TER-MOR"],
+    },
+    {
+      sku: "BV-BUB-ORG",
+      nombre: "Organizador de equipaje",
+      formato: "Bubba · Talla S o M · Malla lateral y cierre de compresión · Poliéster",
+      categoria: "accesorios",
+      etiquetaVariante: "Talla y color",
+      variantes: ["BV-BUB-ORG-M-NEG", "BV-BUB-ORG-M-CAM", "BV-BUB-ORG-S-CAM"],
     },
   ];
 
@@ -337,8 +349,36 @@
     return { todos, porSku: indice, productos, agotados };
   };
 
+  // Lanzamientos del home: pon aquí los SKU que quieres destacar (en este orden)
+  // Piezas únicas: productos exclusivos que no se vuelven a traer (etiqueta "Pieza única" y sección propia en el home)
+  const UNICOS = [ "BV-BUB-MPD-AZU", "BV-BUB-STR-ROS", "BV-BUB-STR-ROJ" ];
+  // Perfumes inspirados en otro (dupes): imagen referencial del perfume original en la ficha
+  const DUPES = {
+    "BV-ZAR-APC": { nombre: "Chance Eau Tendre", marca: "Chanel", foto: "img/dupes/chanel-chance-eau-tendre.webp" },
+    "BV-ZAR-WMD": { nombre: "La Bomba", marca: "Carolina Herrera", foto: "img/dupes/carolina-herrera-la-bomba.webp" },
+  };
+
+  // Para tus viajes: productos de la sección de viaje del home (sello = texto del timbre)
+  const VIAJE = [
+    { sku: "BV-SET-TRAVEL", sello: "Apto<br>cabina" },
+    { sku: "BV-BUB-ORG", sello: "S y M<br>equipaje" },
+    { sku: "SPL-005", sello: "75 ml<br>cabina" },
+    { sku: "BW-002", sello: "88 ml<br>cabina" },
+    { sku: "BC-001", sello: "70 g<br>cabina" },
+  ];
+
+  // Temporada navideña: llevan la ampolletita encendida en la tarjeta
+  const TEMPORADA = [ "SPL-007", "SPL-004" ];
+  // Temporada de verano: llevan un solcito en la tarjeta
+  const VERANO = [ "BV-MAU-BIK-S", "BV-CAF-BIK-L-ROS", "BV-CAF-BIK-M-AZU" ];
+
+  const LANZAMIENTOS = [
+    "BV-VS-PSS", "BV-VS-VPS", "BV-VS-LSS", "BV-VS-CPS",
+    "BV-SHG-HUS", "BV-SHG-LIL", "BV-SHG-CHE", "BC-005", "BC-006",
+  ];
+
   window.BV = {
-    CONFIG, CATEGORIAS, AROMAS, ENTREGAS, HORARIO, COMBOS,
+    CONFIG, CATEGORIAS, AROMAS, ENTREGAS, HORARIO, COMBOS, LANZAMIENTOS, UNICOS, TEMPORADA, VERANO, VIAJE, DUPES,
     precioCLP, escapar, precioCombo, reglasUtiles,
     cargarDatos: () => (promesa ||= cargar()),
     fotoUrl: (sku, n = 1) => `${CONFIG.carpetaFotos}${encodeURIComponent(sku)}${n > 1 ? "_" + n : ""}${CONFIG.extensionFoto}`,

@@ -1,60 +1,60 @@
 /* =========================================================
    BUENAVIBRA · inicio.js (solo home)
-   Índice: 1 Hero juguetón · 2 Línea de "Cómo comprar" · 3 Conteos y packs
-           4 Compra por presupuesto
+   Índice: 1 Isotipo que sigue al mouse · 2 Línea de "Cómo comprar"
+           3 Cinta de marcas · 4 Filas de productos (lanzamientos y última unidad)
+           5 Packs
+   La compra por presupuesto vive en presupuesto.js
    ========================================================= */
 
 (() => {
-  const { precioCLP, escapar, CATEGORIAS } = window.BV;
+  const { precioCLP, escapar } = window.BV;
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const $ = (s) => document.querySelector(s);
   const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const limitar = (n) => Math.min(1, Math.max(0, n));
 
 
-  /* ===== 1. HERO JUGUETÓN ===== */
-  // El isotipo sigue suave al mouse y gira un poco al bajar
-  const hero = $(".hero");
-  const visual = $(".hero__visual");
+  /* ===== 1. ISOTIPO QUE SIGUE AL MOUSE ===== */
+  const banner = $(".banner");
+  const visual = $(".banner__isotipo");
   let mx = 0, my = 0;
-  if (hero && visual && !sinMovimiento) {
-    hero.addEventListener("pointermove", (e) => {
+  if (banner && visual && !sinMovimiento) {
+    banner.addEventListener("pointermove", (e) => {
       const r = visual.getBoundingClientRect();
-      mx = ((e.clientX - (r.left + r.width / 2)) / r.width) * 2;
-      my = ((e.clientY - (r.top + r.height / 2)) / r.height) * 2;
+      mx = Math.max(-1.5, Math.min(1.5, ((e.clientX - (r.left + r.width / 2)) / r.width)));
+      my = Math.max(-1.5, Math.min(1.5, ((e.clientY - (r.top + r.height / 2)) / r.height)));
       mover();
     });
-    hero.addEventListener("pointerleave", () => { mx = 0; my = 0; mover(); });
+    banner.addEventListener("pointerleave", () => { mx = 0; my = 0; mover(); });
   }
   function mover() {
     if (!visual) return;
-    const salida = hero ? limitar(-hero.getBoundingClientRect().top / hero.offsetHeight) : 0;
+    const salida = banner ? limitar(-banner.getBoundingClientRect().top / banner.offsetHeight) : 0;
     visual.style.setProperty("--mx", mx.toFixed(3));
     visual.style.setProperty("--my", my.toFixed(3));
     visual.style.setProperty("--salida", salida.toFixed(3));
   }
 
 
-  /* ===== 2. LÍNEA DE "CÓMO COMPRAR" ===== */
-  const pasos = $(".pasos");
-  const items = pasos ? [...pasos.querySelectorAll(".paso")] : [];
-  const linea = pasos?.querySelector(".pasos__linea path");
-  let largo = 0;
-  if (linea) {
-    largo = linea.getTotalLength();
-    linea.style.strokeDasharray = largo;
-    linea.style.strokeDashoffset = sinMovimiento ? 0 : largo;
-  }
-  if (sinMovimiento) items.forEach((p) => p.classList.add("activo"));
+  /* ===== 2. CÓMO COMPRAR: el isotipo se llena con el scroll ===== */
+  const comprar = $(".comprar");
+  const pasosC = comprar ? [...comprar.querySelectorAll(".pm")] : [];
+  const reglas = comprar ? [...comprar.querySelectorAll(".comprar__reglas span")].reverse() : [];
+  const llenar = (avance) => {
+    if (!comprar) return;
+    comprar.style.setProperty("--lleno", avance.toFixed(3));
+    const activos = Math.max(1, Math.min(4, Math.floor(avance * 4 + 0.15)));
+    pasosC.forEach((p, i) => { p.classList.toggle("activo", i < activos); p.classList.toggle("actual", i === activos - 1); });
+    reglas.forEach((r, i) => r.classList.toggle("on", i < activos));
+  };
+  if (sinMovimiento) llenar(1);
 
   const alScroll = () => {
     if (sinMovimiento) return;
     mover();
-    if (pasos) {
-      const caja = pasos.getBoundingClientRect();
-      const alto = window.innerHeight;
-      const avance = limitar((alto - caja.top) / (alto * 0.55 + caja.height * 0.5));
-      if (linea) linea.style.strokeDashoffset = largo * (1 - avance);
-      items.forEach((p, i) => p.classList.toggle("activo", avance > 0.25 + i * 0.25));
+    if (comprar) {
+      const recorrido = comprar.offsetHeight - window.innerHeight;
+      llenar(limitar(-comprar.getBoundingClientRect().top / Math.max(recorrido * 0.9, 1)));
     }
   };
   let pendiente = false;
@@ -66,125 +66,163 @@
   alScroll();
 
 
-  /* ===== 3. CONTEOS Y PACKS (desde los datos) ===== */
-  BV.cargarDatos().then(({ todos, productos }) => {
-    document.querySelectorAll("[data-contar]").forEach((el) => {
-      const n = todos.filter((p) => p.categoria === el.dataset.contar).length;
-      el.textContent = `${n} ${n === 1 ? "producto" : "productos"}`;
-    });
+  /* ===== 4. TARJETA DE PRODUCTO PARA LAS FILAS ===== */
+  const tarjeta = (p, etiqueta) => {
+    const marca = p.marcas?.[0] || p.marca || "";
+    return `<li class="fila__item">
+      <article class="prod">
+        <button type="button" class="prod__foto" data-ver="${escapar(p.sku)}" aria-label="Ver ${escapar(p.nombre)}">
+          ${BVUI.visual(p)}
+          ${BVUI.esUnico(p) ? BVUI.sello(p) : etiqueta ? `<span class="prod__etiqueta">${escapar(etiqueta)}</span>` : ""}
+          ${BVUI.foco(p)}
+        </button>
+        <div class="prod__info">
+          ${marca ? `<p class="prod__marca">${escapar(marca)}</p>` : ""}
+          <h3 class="prod__nombre">${escapar(p.nombre)}</h3>
+          <p class="prod__formato">${escapar(p.formato)}</p>
+          <div class="prod__pie">
+            <span class="prod__precio">${BVUI.precioTexto(p)}</span>
+            <button type="button" class="prod__agregar" data-ver="${escapar(p.sku)}" aria-label="Ver y agregar ${escapar(p.nombre)}">+</button>
+          </div>
+        </div>
+      </article>
+    </li>`;
+  };
 
-    const lista = $("#packs-lista");
-    if (lista) {
+  // Flechas de las filas
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-fila]");
+    if (!b) return;
+    const fila = document.getElementById(b.dataset.fila);
+    if (fila) fila.scrollBy({ left: Number(b.dataset.dir) * fila.clientWidth * 0.85, behavior: sinMovimiento ? "auto" : "smooth" });
+  });
+
+
+  BV.cargarDatos().then(({ todos, porSku, productos }) => {
+
+    /* ===== 3. CINTA DE MARCAS ===== */
+    const pista = $("#marcas-pista");
+    if (pista) {
+      const conteo = {};
+      productos.forEach((p) => { if (p.marca && p.marca !== "BuenaVibra") conteo[p.marca] = (conteo[p.marca] || 0) + 1; });
+      const marcas = Object.keys(conteo).sort((a, b) => conteo[b] - conteo[a]);
+      const lista = (oculta) => `<ul class="marcas__lista"${oculta ? ' aria-hidden="true"' : ""}>${marcas
+        .map((m) => `<li><a href="catalogo.html?marca=${encodeURIComponent(m)}"${oculta ? ' tabindex="-1"' : ""}>${escapar(m)}</a></li>`).join("")}</ul>`;
+      pista.innerHTML = lista(false) + lista(true);
+      pista.style.setProperty("--duracion", `${Math.max(20, marcas.length * 4)}s`);
+    }
+
+    /* ===== 4. LANZAMIENTOS Y ÚLTIMA UNIDAD ===== */
+    const nuevos = (BV.LANZAMIENTOS || []).map((s) => porSku[s]).filter((p) => p && p.stock > 0);
+    const filaNuevos = $("#lanzamientos-lista");
+    if (filaNuevos) {
+      filaNuevos.innerHTML = nuevos.map((p) => tarjeta(p, "Nuevo")).join("");
+      if (!nuevos.length) $("#lanzamientos").hidden = true;
+    }
+
+    /* Para tus viajes (lista VIAJE en datos.js): etiquetas de equipaje */
+    const filaViaje = $("#viaje-lista");
+    if (filaViaje) {
+      const todosPorSku = Object.fromEntries(todos.map((p) => [p.sku, p]));
+      const items = (BV.VIAJE || []).map((v) => ({ v, p: todosPorSku[v.sku] || porSku[v.sku] })).filter((x) => x.p && !x.p.agotado && (x.p.esSet || x.p.stock > 0 || x.p.variantes));
+      filaViaje.innerHTML = items.map(({ v, p }) => `
+        <li class="etiqueta-viaje">
+          <span class="etiqueta-viaje__cuerda" aria-hidden="true"></span><span class="etiqueta-viaje__ojal" aria-hidden="true"></span>
+          <button type="button" class="etiqueta-viaje__foto" data-ver="${escapar(p.sku)}" aria-label="Ver ${escapar(p.nombre)}">${BVUI.visual(p)}<span class="etiqueta-viaje__sello" aria-hidden="true">${v.sello || "Apto<br>cabina"}</span></button>
+          <div class="etiqueta-viaje__info">
+            <p class="etiqueta-viaje__marca">${escapar(p.marca || (p.marcas || [])[0] || "")}</p>
+            <button type="button" class="etiqueta-viaje__nombre" data-ver="${escapar(p.sku)}">${escapar(p.nombre)}</button>
+            <div class="etiqueta-viaje__pie"><span class="etiqueta-viaje__precio">${BVUI.precioTexto(p)}</span>
+              <button type="button" class="etiqueta-viaje__mas" data-ver="${escapar(p.sku)}" aria-label="Ver ${escapar(p.nombre)}">+</button></div>
+          </div>
+        </li>`).join("");
+      if (!items.length) $("#viaje").hidden = true;
+    }
+
+    /* Piezas únicas (lista UNICOS en datos.js) */
+    const unicos = (BV.UNICOS || []).map((s) => porSku[s]).filter((p) => p && p.stock > 0);
+    const filaUnicos = $("#unicos-lista");
+    if (filaUnicos) {
+      filaUnicos.innerHTML = unicos.map((p) => tarjeta(p, "")).join("");
+      if (!unicos.length) $("#piezas-unicas").hidden = true;
+    }
+
+    /* ===== 5. PACKS: con íconos o fotos de lo que trae cada uno ===== */
+    // Tipo de producto según su formato (sirve para el ícono y la etiqueta)
+    const tipoDe = (p) => {
+      const f = (p.formato || "").toLowerCase();
+      const full = f.includes("full size");
+      if (f.includes("body wash") || f.includes("shower gel")) return { t: "gel", full, n: "Body wash" };
+      if (f.includes("lotion")) return { t: "locion", full, n: "Loción" };
+      if (f.includes("cream") || f.includes("crema")) return { t: full ? "pote" : "tubo", full, n: "Crema" };
+      return { t: full ? "splash-full" : "splash-mini", full, n: "Splash" };
+    };
+    // Íconos de línea: el full size es más alto que el travel size
+    const ICONOS = {
+      "splash-full": '<path d="M13 4h6v4h-6z M11.5 8h9v3h-9z M10 11h12a2 2 0 0 1 2 2v29a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2z M11.5 21h9v11h-9z"/>',
+      "splash-mini": '<path d="M13 16h6v3h-6z M11.5 19h9v3h-9z M10 22h12a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V24a2 2 0 0 1 2-2z M11.5 29h9v7h-9z"/>',
+      "gel": '<path d="M11 15h10v5H11z M10 20h12a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V23a3 3 0 0 1 3-3z M13 32a1.5 1.5 0 1 0 .1 0 M18 29a2 2 0 1 0 .1 0 M17 36a1.2 1.2 0 1 0 .1 0"/>',
+      "locion": '<path d="M11 15h10v5H11z M10 20h12a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V23a3 3 0 0 1 3-3z M16 28c2 2.6 3 4.2 3 5.6a3 3 0 0 1-6 0c0-1.4 1-3 3-5.6z"/>',
+      "tubo": '<path d="M8 17h16l-2.5 21h-11z M10.5 38h11v6h-11z M11 22h10"/>',
+      "pote": '<path d="M7 22h18v4H7z M8 26h16v15a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z M12 33h8"/>',
+    };
+    const icono = (k) => `<svg class="pack__ico-svg" viewBox="0 0 32 46" aria-hidden="true">${ICONOS[k]}</svg>`;
+    const pieza = (p, estilo) => {
+      const tp = tipoDe(p);
+      const tam = tp.full ? "Full" : "Travel";
+      const visual = estilo === "fotos"
+        ? `<span class="pack__foto${tp.full ? " pack__foto--full" : ""}"><img src="img/recortes/${escapar(p.sku)}.webp" alt="" loading="lazy" onerror="this.parentElement.outerHTML='${icono(tp.t).replace(/"/g, "&quot;")}'"></span>`
+        : icono(tp.t);
+      return `<span class="pack__pieza${tp.full ? " pack__pieza--full" : ""}">${visual}<span class="pack__etq">${tp.n}<small>${tam}</small></span></span>`;
+    };
+    const mas = '<span class="pack__mas" aria-hidden="true">+</span>';
+    const combo = (p, estilo) => {
+      if (p.esSet) {
+        const mini = { formato: "Splash · Travel size", sku: "SPL-004" }, mini2 = { formato: "Body Cream · Travel size", sku: "BC-003" }, full = { formato: "Splash · Full size", sku: "BV-BBW-ITS" };
+        return `<span class="pack__grupo">${pieza(mini, estilo)}${mas}${pieza(mini2, estilo)}</span><span class="pack__o">o</span><span class="pack__grupo">${pieza(full, estilo)}${mas}${pieza(mini, estilo)}</span>`;
+      }
+      const partes = p.variantes?.[0]?.componentes || p.componentes || [];
+      return `<span class="pack__grupo">${partes.map((x) => pieza(x, estilo)).join(mas)}</span>`;
+    };
+    const CARRO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h4l3 14h13l3-10H9.5 M13 26a1.6 1.6 0 1 0 .1 0 M23 26a1.6 1.6 0 1 0 .1 0"/></svg>';
+    const LISTO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 16.5l5 5 11-11"/></svg>';
+    // Botón de compra: si el pack tiene varias opciones (o es "Arma tu set") abre la ficha para elegir
+    const accion = (p, tipoBoton) => {
+      const elegir = p.esSet || (p.variantes && p.variantes.length > 1);
+      const attr = elegir ? `data-ver="${escapar(p.sku)}"` : `data-agregar="${escapar(p.sku)}" data-compra-rapida`;
+      const texto = elegir ? "Elegir" : "Agregar";
+      const nombre = escapar(p.nombre.replace(/^Pack /, ""));
+      return tipoBoton === "pildora"
+        ? `<button type="button" class="pack__comprar pack__comprar--pildora" ${attr} aria-label="${texto} ${nombre}"><span class="pack__comprar-ico">${CARRO}</span><span class="pack__comprar-txt">${texto}</span><span class="pack__comprar-ok">${LISTO}</span></button>`
+        : `<button type="button" class="pack__comprar pack__comprar--icono" ${attr} aria-label="${texto} ${nombre} al carrito"><span class="pack__comprar-ico">${CARRO}</span><span class="pack__comprar-mas" aria-hidden="true">${elegir ? "…" : "+"}</span><span class="pack__comprar-ok">${LISTO}</span></button>`;
+    };
+    $$("[data-packs]").forEach((listaPacks) => {
+      const estilo = listaPacks.dataset.packs || "iconos";
+      const tipoBoton = listaPacks.dataset.boton || "icono";
       const packs = todos.filter((p) => p.esSet || p.esPack);
-      lista.innerHTML = packs.map((p, i) => `
-        <li class="pack revelar" style="--retraso:${i * 0.07}s">
+      listaPacks.innerHTML = packs.map((p, i) => `
+        <li class="pack pack--compra revelar" style="--retraso:${i * 0.07}s">
           <button type="button" class="pack__boton" data-ver="${escapar(p.sku)}">
             <span class="pack__texto">
               <span class="pack__nombre">${escapar(p.nombre.replace(/^Pack /, ""))}</span>
               <span class="pack__formato">${escapar(p.formato)}</span>
+              <span class="pack__combo pack__combo--${estilo}">${combo(p, estilo)}</span>
             </span>
-            <span class="pack__precio">${BVUI.precioTexto(p)}</span>
           </button>
+          <div class="pack__lado">
+            <span class="pack__precio">${BVUI.precioTexto(p)}</span>
+            ${accion(p, tipoBoton)}
+          </div>
         </li>`).join("") || `<li class="pack"><p>Pronto vuelven los packs.</p></li>`;
-      BVUI.observarRevelar(lista);
-    }
-
-    iniciarPresupuesto(productos);
-  });
-
-
-  /* ===== 4. COMPRA POR PRESUPUESTO ===== */
-  // Busca dos combinaciones de 1 a 3 productos que lleguen lo más cerca posible del monto, sin pasarse
-  // Usa productos reales (incluye los full size que en el catálogo van agrupados) y el precio combo
-  const buscarCombinaciones = (productos, monto) => {
-    const candidatos = productos
-      .filter((p) => p.precio <= monto)
-      .sort((a, b) => b.precio - a.precio);
-
-    const choca = (a, b) => a.sku === b.sku || (a.nombre === b.nombre && a.marca === b.marca && a.formato === b.formato);
-
-    const combos = [];
-    const n = candidatos.length;
-    for (let i = 0; i < n; i++) {
-      const a = candidatos[i];
-      combos.push([a]);
-      for (let j = i + 1; j < n; j++) {
-        const b = candidatos[j];
-        if (choca(a, b) || BV.precioCombo([a, b]).total > monto) continue;
-        combos.push([a, b]);
-        for (let k = j + 1; k < n; k++) {
-          const c = candidatos[k];
-          if (choca(a, c) || choca(b, c) || BV.precioCombo([a, b, c]).total > monto) continue;
-          combos.push([a, b, c]);
-        }
-      }
-    }
-
-    const puntaje = (combo, total, ahorro) => {
-      const categorias = new Set(combo.map((p) => p.categoria)).size;
-      return total / monto + categorias * 0.04 + (ahorro ? 0.03 : 0) + (combo.length > 1 ? 0.02 : 0);
-    };
-
-    const ordenados = combos
-      .map((c) => { const r = BV.precioCombo(c); return { items: c, total: r.total, ahorro: r.ahorro, puntaje: puntaje(c, r.total, r.ahorro) }; })
-      .filter((c) => c.total >= monto * 0.55)
-      .sort((x, y) => y.puntaje - x.puntaje);
-
-    const primera = ordenados[0];
-    if (!primera) return [];
-    const usados = new Set(primera.items.map((p) => p.sku));
-    const segunda = ordenados.find((c) => c.items.every((p) => !usados.has(p.sku)))
-      || ordenados.find((c) => c.items.filter((p) => usados.has(p.sku)).length < c.items.length);
-    return [primera, segunda].filter(Boolean);
-  };
-
-  function iniciarPresupuesto(productos) {
-    const zona = $("#combinaciones");
-    const rango = $("#monto");
-    const salida = $("#monto-texto");
-    if (!zona || !rango) return;
-
-    const dibujar = () => {
-      const monto = Number(rango.value);
-      salida.textContent = precioCLP(monto);
-      document.querySelectorAll("[data-monto]").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.monto) === monto));
-      const opciones = buscarCombinaciones(productos, monto);
-      zona.innerHTML = opciones.length
-        ? opciones.map((op, i) => `
-          <article class="combo">
-            <header class="combo__cabecera">
-              <h3>Opción ${i === 0 ? "A" : "B"}</h3>
-              <p class="combo__total">${precioCLP(op.total)}</p>
-            </header>
-            <ul class="combo__lista">
-              ${op.items.map((p) => `
-                <li>
-                  <button type="button" class="combo__item" data-ver="${escapar(p.sku)}">
-                    <span class="combo__foto">${BVUI.visual(p)}</span>
-                    <span class="combo__texto">
-                      <span class="combo__nombre">${escapar(p.nombre)}</span>
-                      <span class="combo__detalle">${escapar(p.marca ? p.marca + " · " : "")}${escapar(p.formato.split(" · ")[0])}</span>
-                    </span>
-                    <span class="combo__precio">${precioCLP(p.precio)}</span>
-                  </button>
-                </li>`).join("")}
-            </ul>
-            ${op.ahorro ? `<p class="combo__ahorro">Incluye precio combo: ahorras ${precioCLP(op.ahorro)}</p>` : ""}
-            <p class="combo__resto">${op.total < monto ? `Te quedan ${precioCLP(monto - op.total)} de margen` : "Justo en tu presupuesto"}</p>
-            <button type="button" class="btn btn--linea btn--ancho" data-agregar-combo="${op.items.map((p) => p.sku).join(",")}">Agregar esta opción</button>
-          </article>`).join("")
-        : `<p class="combo__vacio">Con ese monto no encontramos combinaciones. Prueba con uno mayor o escríbenos y lo vemos juntos.</p>`;
-    };
-
-    rango.addEventListener("input", dibujar);
-    document.querySelectorAll("[data-monto]").forEach((b) =>
-      b.addEventListener("click", () => { rango.value = b.dataset.monto; dibujar(); }));
-    zona.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-agregar-combo]");
-      if (!b) return;
-      b.dataset.agregarCombo.split(",").forEach((sku) => BVUI.agregar(sku, 1, { silencioso: true }));
-      BVUI.abrirCarrito();
+      // Confirmación visual al agregar directo
+      listaPacks.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-compra-rapida]");
+        if (!b) return;
+        b.classList.add("agregado");
+        clearTimeout(b._t);
+        b._t = setTimeout(() => b.classList.remove("agregado"), 1600);
+      });
+      BVUI.observarRevelar(listaPacks);
     });
-    dibujar();
-  }
+  });
 })();

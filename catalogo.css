@@ -273,3 +273,27 @@ a.tarjeta__ver { text-align: center; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .tarjeta { animation: none; }
 }
+
+
+/* ===== Pills de marcas con logo ===== */
+.cat-marcas { display: flex; gap: .6rem; margin-top: 1.4rem; overflow-x: auto; padding: .3rem .1rem .6rem; scrollbar-width: none; -webkit-mask: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); mask: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
+.cat-marcas::-webkit-scrollbar { display: none; }
+.marca-pill { flex: none; display: inline-flex; align-items: center; justify-content: center; height: 3rem; padding: 0 1.2rem; border: 1.5px solid var(--lila-claro); border-radius: 999px; background: #fff; color: var(--uva); font: inherit; font-family: var(--fuente); font-weight: 500; font-size: .92rem; cursor: pointer; transition: border-color .25s, background .25s, transform .2s, box-shadow .25s; }
+.marca-pill:hover { border-color: var(--lila); transform: translateY(-1px); }
+.marca-pill img { display: block; height: 1.25rem; width: auto; max-width: 7.5rem; object-fit: contain; opacity: .7; transition: opacity .25s, filter .25s; }
+.marca-pill:hover img { opacity: 1; }
+.marca-pill[aria-pressed="true"] { border-color: var(--uva); background: var(--uva); color: #fff; box-shadow: 0 8px 18px rgba(46,17,89,.2); }
+.marca-pill[aria-pressed="true"] img { opacity: 1; filter: brightness(0) invert(1); }
+.marca-pill img[alt="Victoria's Secret"], .marca-pill img[alt="Bubba"] { height: 1.5rem; }
+.marca-pill img[alt="Bath & Body Works"], .marca-pill img[alt="Sheglam"] { height: .95rem; }
+@media (max-width: 700px) { .cat-marcas { margin: 1rem -1.25rem 0; padding: .3rem 1.25rem .6rem; } .marca-pill { height: 2.7rem; padding: 0 1rem; } }
+
+/* Miniaturas de variantes en la tarjeta */
+.muestras { list-style: none; display: flex; gap: 0.4rem; margin: 0.15rem 0 0.35rem; padding: 0; flex-wrap: wrap; }
+.muestra { width: 2.4rem; height: 2.4rem; padding: 0; border-radius: 50%; overflow: hidden; border: 1.5px solid transparent; background: #F3F1F8; cursor: pointer; box-shadow: 0 0 0 1px rgba(74,44,110,.12); transition: border-color .2s, transform .2s; }
+.muestra img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.35); display: block; }
+.muestra:hover, .muestra:focus-visible { transform: translateY(-1px); }
+.muestra--activa { border-color: var(--uva); }
+@media (max-width: 600px) { .muestra { width: 2rem; height: 2rem; } }
+.muestra { position: relative; }
+.muestra__talla { position: absolute; right: -1px; bottom: -1px; min-width: 1rem; height: 1rem; border-radius: 50%; background: var(--uva); color: #fff; font-size: .6rem; font-weight: 700; line-height: 1rem; text-align: center; }

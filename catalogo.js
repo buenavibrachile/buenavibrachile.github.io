@@ -70,23 +70,43 @@
     let etiqueta = "";
     if (p.esSet) etiqueta = `<span class="tarjeta__etiqueta tarjeta__etiqueta--pack">Precio combo</span>`;
     else if (p.esPack) etiqueta = `<span class="tarjeta__etiqueta tarjeta__etiqueta--pack">${p.variantes.length > 1 ? `Pack · ${p.variantes.length} opciones` : "Pack"}</span>`;
-    else if (p.esGrupo) etiqueta = `<span class="tarjeta__etiqueta">${p.variantes.length} aromas</span>`;
-    else if (!p.esGift && p.stock === 1) etiqueta = `<span class="tarjeta__etiqueta">Última unidad</span>`;
+    else if (p.esGrupo) etiqueta = `<span class="tarjeta__etiqueta">${p.variantes.length} ${/color/i.test(p.etiquetaVariante || "") && !/talla/i.test(p.etiquetaVariante) ? "colores" : "opciones"}</span>`;
+    else if (BVUI.esUnico(p)) etiqueta = BVUI.sello(p);
     const marca = p.esGift ? "" : p.marcas.length > 1 ? "Varias marcas" : p.marcas[0] || "";
 
     return `<li class="tarjeta${p.esPack || p.esSet ? " tarjeta--pack" : ""}${p.esGift ? " tarjeta--gift" : ""}">
       <button type="button" class="tarjeta__foto" data-ver="${escapar(p.sku)}" aria-label="Ver ${escapar(p.nombre)}">${BVUI.visual(p)}</button>
-      ${etiqueta}
+      ${etiqueta}${BVUI.foco(p)}
       <div class="tarjeta__info">
         ${marca ? `<p class="tarjeta__marca">${escapar(marca)}</p>` : ""}
         <h3 class="tarjeta__nombre">${escapar(p.nombre)}</h3>
         <p class="tarjeta__formato">${escapar(p.formato)}</p>
+        ${p.esGrupo ? muestras(p) : ""}
         <p class="tarjeta__precio">${BVUI.precioTexto(p)}</p>
         <button type="button" class="tarjeta__ver" data-ver="${escapar(p.sku)}">Ver</button>
       </div>
     </li>`;
   };
 
+
+  // Miniaturas de cada variante en la tarjeta (se ven sin abrir el producto)
+  const nombreVariante = (g, v) => v.nombre.replace(/^(Termoprotector|Organizador de equipaje)\s*/i, "").trim() || v.nombre;
+  const muestras = (g) => `<ul class="muestras" aria-label="${escapar(g.etiquetaVariante || "Opciones")} disponibles">${g.variantes.map((v, i) => `
+      <li><button type="button" class="muestra${i === 0 ? " muestra--activa" : ""}" data-ver="${escapar(v.sku)}" data-foto-variante="${escapar(BV.fotoUrl(v.sku))}" aria-label="Ver ${escapar(g.nombre)} ${escapar(nombreVariante(g, v))}" title="${escapar(nombreVariante(g, v))}">
+        <img src="${escapar(BV.fotoUrl(v.sku))}" alt="" loading="lazy">${(v.nombre.match(/Talla (\w+)/) || [])[1] ? `<span class="muestra__talla" aria-hidden="true">${v.nombre.match(/Talla (\w+)/)[1]}</span>` : ""}</button></li>`).join("")}
+    </ul>`;
+
+  // Al pasar por una miniatura, la foto de la tarjeta cambia a esa variante
+  const verMuestra = (e) => {
+    const m = e.target.closest?.(".muestra");
+    if (!m) return;
+    const tarjeta = m.closest(".tarjeta"), img = tarjeta?.querySelector(".tarjeta__foto img");
+    if (!img) return;
+    img.src = m.dataset.fotoVariante;
+    tarjeta.querySelectorAll(".muestra").forEach((x) => x.classList.toggle("muestra--activa", x === m));
+  };
+  document.addEventListener("mouseover", verMuestra);
+  document.addEventListener("focusin", verMuestra);
 
   /* ===== 3. FILTROS LATERALES ===== */
   const contar = (f) => todos.filter(f).length;
@@ -115,6 +135,20 @@
     }).join("");
   };
 
+  /* Pills de marcas con logo (img/marcas/<marca>-mono.webp); las marcas sin logo van con su nombre */
+  const LOGOS = { "Bath & Body Works": "bath-and-body-works", "Victoria's Secret": "victorias-secret", "Sheglam": "sheglam", "Bubba": "bubba", "Beauty Creations": "beauty-creations", "Caffarena": "caffarena", "Maui and Sons": "maui-and-sons" };
+  const dibujarMarcas = () => {
+    const caja = $("#marcas-pills");
+    if (!caja) return;
+    const marcas = [...new Set(todos.filter((p) => !p.esGift).flatMap((p) => p.marcas))]
+      .filter((m) => m !== "BuenaVibra")
+      .map((m) => ({ m, n: todos.filter((p) => !p.agotado && p.marcas.includes(m)).length }))
+      .filter((x) => x.n > 0)
+      .sort((a, b) => (LOGOS[b.m] ? 1 : 0) - (LOGOS[a.m] ? 1 : 0) || b.n - a.n);
+    const todas = `<button type="button" class="marca-pill marca-pill--todas" data-marca-pill="" aria-pressed="${!estado.marcas.size}">Todas</button>`;
+    caja.innerHTML = todas + marcas.map(({ m }) => `<button type="button" class="marca-pill${LOGOS[m] ? " marca-pill--logo" : ""}" data-marca-pill="${escapar(m)}" aria-pressed="${estado.marcas.has(m)}" aria-label="${escapar(m)}" title="${escapar(m)}">${LOGOS[m] ? `<img src="img/marcas/${LOGOS[m]}-mono.webp" alt="${escapar(m)}">` : `<span>${escapar(m)}</span>`}</button>`).join("");
+  };
+
   const dibujarActivos = () => {
     const chips = [];
     if (estado.categoria !== "todas") chips.push(["categoria", estado.categoria, CATEGORIAS[estado.categoria]]);
@@ -135,6 +169,7 @@
     $(".cat-filtros__ver").textContent = `Ver ${texto}`;
     $("#orden").value = estado.orden;
     dibujarFiltros();
+    dibujarMarcas();
     dibujarActivos();
     guardarURL();
   };
@@ -163,6 +198,15 @@
   const limpiar = () => { estado.categoria = "todas"; estado.aromas.clear(); estado.marcas.clear(); dibujar(); };
 
   botonAbrir.addEventListener("click", abrirFiltros);
+  $("#marcas-pills")?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-marca-pill]");
+    if (!b) return;
+    const m = b.dataset.marcaPill;
+    if (!m) estado.marcas.clear();
+    else if (estado.marcas.has(m)) estado.marcas.delete(m);
+    else { estado.marcas.clear(); estado.marcas.add(m); }
+    dibujar();
+  });
   document.querySelectorAll("[data-cerrar-filtros]").forEach((el) => el.addEventListener("click", cerrarFiltros));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarFiltros(); });
 

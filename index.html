@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BuenaVibra · Aromas, maquillaje y accesorios</title>
-  <meta name="description" content="Splash, cremas, maquillaje y accesorios en Copiapó. Arma tu carrito y pide por WhatsApp.">
+  <title>BuenaVibra · Lo que amas, ya está aquí</title>
+  <meta name="description" content="Marcas que no llegan a regiones, ahora en Copiapó: splash, cremas, maquillaje y accesorios en pocas unidades. Retiro gratis o delivery.">
   <meta property="og:title" content="BuenaVibra · Aromas, maquillaje y accesorios">
-  <meta property="og:description" content="Splash, cremas, maquillaje y accesorios en Copiapó. Arma tu carrito y pide por WhatsApp.">
+  <meta property="og:description" content="Marcas que no llegan a regiones, ahora en Copiapó: splash, cremas, maquillaje y accesorios en pocas unidades. Retiro gratis o delivery.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#ffffff">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./home.css">
 </head>
 <body data-pagina="inicio">
 
   <!-- ===== BARRA PROMO ===== -->
   <div class="promo" role="region" aria-label="Promociones y entregas">
     <div class="promo__pista">
-      <ul class="promo__lista"><li>Minis de cualquier aroma: 2 por $16.990</li><li>Delivery en Copiapó $3.000</li><li>Paipote $4.000</li><li>Retiro gratis en Av. Los Loros con Villarrica</li><li>Envíos a otras ciudades vía Blue Express</li><li>Lunes a viernes de 10:00 a 18:00</li><li>Coordinamos todo por WhatsApp</li></ul>
-      <ul class="promo__lista" aria-hidden="true"><li>Minis de cualquier aroma: 2 por $16.990</li><li>Delivery en Copiapó $3.000</li><li>Paipote $4.000</li><li>Retiro gratis en Av. Los Loros con Villarrica</li><li>Envíos a otras ciudades vía Blue Express</li><li>Lunes a viernes de 10:00 a 18:00</li><li>Coordinamos todo por WhatsApp</li></ul>
+      <ul class="promo__lista"><li>Minis de cualquier aroma: 2 por $16.990</li><li>Delivery en Copiapó $3.000</li><li>Paipote $4.000</li><li>Retiro gratis en Av. Los Loros con Villarrica</li><li>Envíos a otras ciudades vía Blue Express</li><li>Lunes a viernes de 10:00 a 18:00</li><li>Todo se coordina por WhatsApp</li></ul>
+      <ul class="promo__lista" aria-hidden="true"><li>Minis de cualquier aroma: 2 por $16.990</li><li>Delivery en Copiapó $3.000</li><li>Paipote $4.000</li><li>Retiro gratis en Av. Los Loros con Villarrica</li><li>Envíos a otras ciudades vía Blue Express</li><li>Lunes a viernes de 10:00 a 18:00</li><li>Todo se coordina por WhatsApp</li></ul>
     </div>
   </div>
 
@@ -32,7 +33,7 @@
       <li><a href="catalogo.html?categoria=packs">Packs</a></li>
       <li><a href="index.html#presupuesto">Por presupuesto</a></li>
       <li><a href="index.html#giftcard">Gift card</a></li>
-      <li><a href="index.html#entregas">Entregas</a></li>
+      <li><a href="index.html#como-comprar">Cómo comprar</a></li>
     </ul>
     <div class="nav__acciones">
       <a class="nav__whatsapp" href="https://wa.me/56977808647?text=%C2%A1Hola%21%20Vengo%20de%20la%20web%20de%20BuenaVibra%20%F0%9F%92%9C" target="_blank" rel="noopener">WhatsApp</a>
@@ -45,25 +46,44 @@
   </nav>
 
 
-  <!-- ===== 1. HERO ===== -->
-  <header class="hero">
-    <div class="hero__texto">
-      <p class="eyebrow">Aromas · Maquillaje · Accesorios</p>
-      <h1 class="hero__titulo">Pequeños gustos que <em>se notan</em>.</h1>
-      <p class="hero__bajada">Arma tu carrito y pídelo por WhatsApp.</p>
-      <div class="hero__acciones">
-        <a class="btn btn--lleno" href="catalogo.html">Ver catálogo</a>
-        <a class="btn-link" href="#presupuesto">Comprar por presupuesto</a>
-      </div>
-    </div>
-
-    <div class="hero__visual" aria-hidden="true">
-      <span class="orbe orbe--1"></span>
-      <span class="orbe orbe--2"></span>
-      <span class="orbe orbe--3"></span>
-      <svg class="hero__anillo" viewBox="0 0 200 200"><circle cx="100" cy="100" r="97" /></svg>
-      <div class="hero__forma">
-        <div class="hero__isotipo"></div>
+  <!-- ===== 1. BANNER (Navidad). Para cambiar la foto: img/banner-escritorio.jpg (1400x1160) e img/banner-movil.jpg (1080x1350) ===== -->
+  <header class="bnr bnr--g v2">
+    <picture class="bnr__foto">
+      <source media="(max-width: 700px)" srcset="img/banner-movil.jpg">
+      <img src="img/banner-escritorio.jpg" alt="Crema corporal formando un árbol de Navidad">
+    </picture>
+    <svg class="guirnalda" viewBox="0 0 760 170" aria-hidden="true">
+      <defs><radialGradient id="halo2"><stop offset="0" stop-color="#e2cdff" stop-opacity=".95"/><stop offset=".35" stop-color="#c39bff" stop-opacity=".5"/><stop offset="1" stop-color="#aa77f6" stop-opacity="0"/></radialGradient></defs>
+      <path class="cable" d="M0 4 C110 28 220 40 330 40 S560 27 640 16 S730 6 760 3"/>
+      <path class="cable cable--b" d="M0 4 C110 28 220 40 330 40 S560 27 640 16 S730 6 760 3" transform="translate(0 1.2)"/>
+      <g class="foco" transform="translate(110 25) rotate(0)"><g><line class="hilo" x1="0" y1="0" x2="0" y2="9"/><g transform="translate(0 8) scale(0.9)">
+        <circle class="foco__halo" cx="0" cy="40" r="34" fill="url(#halo2)"/>
+        <image class="foco__img" href="img/foco.webp" x="-17" y="0" width="34" height="60.3"/>
+      </g></g></g>
+      <g class="foco" transform="translate(260 37) rotate(0)"><g><line class="hilo" x1="0" y1="0" x2="0" y2="27"/><g transform="translate(0 26) scale(0.9)">
+        <circle class="foco__halo" cx="0" cy="40" r="34" fill="url(#halo2)"/>
+        <image class="foco__img" href="img/foco.webp" x="-17" y="0" width="34" height="60.3"/>
+      </g></g></g>
+      <g class="foco" transform="translate(410 39) rotate(0)"><g><line class="hilo" x1="0" y1="0" x2="0" y2="15"/><g transform="translate(0 14) scale(0.9)">
+        <circle class="foco__halo" cx="0" cy="40" r="34" fill="url(#halo2)"/>
+        <image class="foco__img" href="img/foco.webp" x="-17" y="0" width="34" height="60.3"/>
+      </g></g></g>
+      <g class="foco" transform="translate(550 30) rotate(0)"><g><line class="hilo" x1="0" y1="0" x2="0" y2="33"/><g transform="translate(0 32) scale(0.9)">
+        <circle class="foco__halo" cx="0" cy="40" r="34" fill="url(#halo2)"/>
+        <image class="foco__img" href="img/foco.webp" x="-17" y="0" width="34" height="60.3"/>
+      </g></g></g>
+      <g class="foco" transform="translate(680 12) rotate(0)"><g><line class="hilo" x1="0" y1="0" x2="0" y2="11"/><g transform="translate(0 10) scale(0.9)">
+        <circle class="foco__halo" cx="0" cy="40" r="34" fill="url(#halo2)"/>
+        <image class="foco__img" href="img/foco.webp" x="-17" y="0" width="34" height="60.3"/>
+      </g></g></g>
+    </svg>
+    <div class="bnr__texto">
+      <p class="bnr__etiqueta">Edición Navidad</p>
+      <h1 class="bnr__titulo">Lo que amas, <em>ya está aquí.<i class="chispa" aria-hidden="true"></i><i class="chispa chispa--chica" aria-hidden="true"></i></em></h1>
+      <p class="bnr__bajada">Regalos que llegan a tiempo, sin esperar envíos desde Santiago.</p>
+      <div class="bnr__acciones">
+        <a class="btn btn--lleno" href="catalogo.html">Ver regalos</a>
+        <a class="bnr__link" href="#presupuesto">¿Cuánto quieres gastar?</a>
       </div>
     </div>
   </header>
@@ -71,62 +91,31 @@
 
   <main>
 
-    <!-- ===== 2. CATEGORÍAS ===== -->
-    <section class="seccion" id="categorias">
-      <div class="seccion__cabecera revelar">
-        <p class="eyebrow">Explora</p>
-        <h2 class="titulo">¿Qué buscas <span class="trazo">hoy?<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4,14 C50,2 80,22 130,12 S220,4 296,14" /></svg></span></h2>
-      </div>
-      <div class="categorias">
-        <a class="categoria revelar" href="catalogo.html?categoria=aromas" style="--retraso:0s">
-          <div class="categoria__imagen categoria__imagen--aromas">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M26 8h12v8H26z M22 16h20c4 0 8 4 8 8v26c0 4-4 8-8 8H22c-4 0-8-4-8-8V24c0-4 4-8 8-8z M24 36c4-4 12 4 16 0" /></svg>
-          </div>
-          <div class="categoria__pie"><h3>Aromas y cuidado</h3><span data-contar="aromas"></span></div>
-          <p>Splash, cremas, body wash y mini perfumes</p>
-        </a>
-        <a class="categoria revelar" href="catalogo.html?categoria=maquillaje" style="--retraso:0.08s">
-          <div class="categoria__imagen categoria__imagen--maquillaje">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 30h16v26H24z M26 30V18c0-4 6-10 12-12v24 M20 56h24" /></svg>
-          </div>
-          <div class="categoria__pie"><h3>Maquillaje y uñas</h3><span data-contar="maquillaje"></span></div>
-          <p>Paletas, labiales, glitter y uñas press on</p>
-        </a>
-        <a class="categoria revelar" href="catalogo.html?categoria=accesorios" style="--retraso:0.16s">
-          <div class="categoria__imagen categoria__imagen--accesorios">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 24h40l-4 30c0 2-2 4-4 4H20c-2 0-4-2-4-4z M24 24v-6c0-5 4-9 8-9s8 4 8 9v6" /></svg>
-          </div>
-          <div class="categoria__pie"><h3>Accesorios y ropa</h3><span data-contar="accesorios"></span></div>
-          <p>Bolsos organizadores, straps y trajes de baño</p>
-        </a>
+    <!-- ===== 2. MARCAS QUE TRAEMOS (logos en img/marcas, versión -mono; cada uno lleva al catálogo filtrado) ===== -->
+    <section class="firma" aria-label="Marcas que traemos">
+      <p class="firma__etiqueta">Marcas que traemos</p>
+      <div class="firma__logos">
+        <a class="firma__logo" href="catalogo.html?marca=Bath%20%26%20Body%20Works"><img src="img/marcas/bath-and-body-works-mono.webp" alt="Bath & Body Works" loading="lazy"></a>
+        <a class="firma__logo" href="catalogo.html?marca=Victoria%27s%20Secret"><img src="img/marcas/victorias-secret-mono.webp" alt="Victoria's Secret" loading="lazy"></a>
+        <a class="firma__logo" href="catalogo.html?marca=Sheglam"><img src="img/marcas/sheglam-mono.webp" alt="Sheglam" loading="lazy"></a>
+        <a class="firma__logo" href="catalogo.html?marca=Bubba"><img src="img/marcas/bubba-mono.webp" alt="Bubba" loading="lazy"></a>
+        <a class="firma__logo" href="catalogo.html?marca=Beauty%20Creations"><img src="img/marcas/beauty-creations-mono.webp" alt="Beauty Creations" loading="lazy"></a>
+        <a class="firma__logo" href="catalogo.html?marca=Caffarena"><img src="img/marcas/caffarena-mono.webp" alt="Caffarena" loading="lazy"></a>
+        <a class="firma__logo" href="catalogo.html?marca=Maui%20and%20Sons"><img src="img/marcas/maui-and-sons-mono.webp" alt="Maui and Sons" loading="lazy"></a>
       </div>
     </section>
 
-
-    <!-- ===== 3. PACKS ===== -->
-    <section class="seccion packs" id="packs">
-      <div class="packs__intro revelar">
-        <p class="eyebrow">Packs y combos</p>
-        <h2 class="titulo">Combina tus aromas, <span class="trazo">mejor precio.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4,14 C50,2 80,22 130,12 S220,4 296,14" /></svg></span></h2>
-        <p class="texto-suave">Minis de cualquier aroma: 2 por $16.990. Un full size con un mini: $27.990. El precio combo se aplica solo en tu carrito.</p>
-        <div class="packs__botones">
-          <button type="button" class="btn btn--lleno" data-ver="BV-SET-TRAVEL">Arma tu set</button>
-          <a class="btn btn--linea" href="catalogo.html?categoria=packs">Ver packs</a>
-        </div>
-      </div>
-      <!-- Se completa desde los datos (inicio.js) -->
-      <ul class="packs__lista" id="packs-lista"></ul>
-    </section>
-
-
-    <!-- ===== 4. COMPRA POR PRESUPUESTO ===== -->
-    <section class="seccion-crema" id="presupuesto">
+    <!-- ===== 3. COMPRA POR PRESUPUESTO ===== -->
+    <section class="seccion-crema bloque-deco" id="presupuesto">
+      <figure class="deco deco--presupuesto" aria-hidden="true">
+        <img src="img/deco/splash-grande.webp" alt="Splash Pure Seduction de Victoria's Secret" onerror="this.parentElement.classList.add('deco--vacio')">
+        <figcaption class="deco__guia"><b>Espacio para foto</b>Splash Victoria's Secret grande, PNG sin fondo, vertical (900×1400)<span>img/deco/splash-grande.webp</span></figcaption>
+      </figure>
       <div class="seccion">
         <div class="seccion__cabecera revelar">
-          <p class="eyebrow">Compra por presupuesto</p>
-          <h2 class="titulo">Dinos cuánto quieres gastar y te <span class="trazo">armamos opciones.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4,14 C50,2 80,22 130,12 S220,4 296,14" /></svg></span></h2>
+          <p class="eyebrow"><span class="eyebrow__ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13h22v5H5z M7 18h18v9H7z M16 13v14 M16 13c-3-5-8-5-8-2s5 2 8 2c3 0 8 1 8-2s-5-3-8 2z"/></svg></span>Compra por presupuesto</p>
+          <h2 class="titulo">¿Cuánto quieres <span class="trazo">gastar?<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4,14 C50,2 80,22 130,12 S220,4 296,14" /></svg></span></h2>
         </div>
-
         <div class="presupuesto revelar">
           <div class="presupuesto__control">
             <div class="presupuesto__montos" role="group" aria-label="Montos sugeridos">
@@ -140,127 +129,174 @@
               <input type="range" id="monto" min="5000" max="60000" step="1000" value="20000">
             </label>
           </div>
-          <!-- Las combinaciones se arman con el inventario real (inicio.js) -->
           <div class="combos" id="combinaciones" aria-live="polite"></div>
         </div>
       </div>
     </section>
 
 
-    <!-- ===== 5. AROMAS ===== -->
-    <section class="seccion" id="aromas">
-      <div class="seccion__cabecera revelar">
-        <p class="eyebrow">Elige por aroma</p>
-        <h2 class="titulo">¿Dulce, floral, frutal <span class="trazo">o cálido?<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4,14 C50,2 80,22 130,12 S220,4 296,14" /></svg></span></h2>
+    <!-- ===== 4. LANZAMIENTOS (lista LANZAMIENTOS en datos.js) ===== -->
+    <section class="seccion" id="lanzamientos">
+      <div class="fila__cabecera revelar">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l3.5 7.5L28 13l-6 6 1.5 8.5L16 23.5 8.5 27.5 10 19l-6-6 8.5-1.5z"/></svg></span>Recién llegado</p>
+          <h2 class="titulo">Llegan pocas. <span class="trazo">No se repiten.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4,14 C50,2 80,22 130,12 S220,4 296,14" /></svg></span></h2>
+        </div>
+        <div class="fila__flechas">
+          <button type="button" class="fila__flecha" data-fila="lanzamientos-lista" data-dir="-1" aria-label="Anterior">‹</button>
+          <button type="button" class="fila__flecha" data-fila="lanzamientos-lista" data-dir="1" aria-label="Siguiente">›</button>
+        </div>
       </div>
-      <!-- Familias provisorias: confirmar en el inventario -->
-      <div class="aromas">
-        <a class="aroma revelar" href="catalogo.html?aroma=dulce" style="--color:#ffd1e3; --retraso:0s"><span class="aroma__gota" aria-hidden="true"></span><h3>Dulce</h3><p>Vainilla, galleta, caramelo</p></a>
-        <a class="aroma revelar" href="catalogo.html?aroma=floral" style="--color:#f1d6ff; --retraso:0.07s"><span class="aroma__gota" aria-hidden="true"></span><h3>Floral</h3><p>Flor de cerezo, peonía, jazmín</p></a>
-        <a class="aroma revelar" href="catalogo.html?aroma=frutal" style="--color:#ffd9c4; --retraso:0.14s"><span class="aroma__gota" aria-hidden="true"></span><h3>Frutal</h3><p>Frutos rojos, cítricos, burbujeante</p></a>
-        <a class="aroma revelar" href="catalogo.html?aroma=calido" style="--color:#ffe9b3; --retraso:0.21s"><span class="aroma__gota" aria-hidden="true"></span><h3>Cálido</h3><p>Ámbar, maderas, almizcle</p></a>
-      </div>
+      <ul class="fila" id="lanzamientos-lista"></ul>
     </section>
 
 
-    <!-- ===== 6. GIFT CARD ===== -->
-    <section class="seccion giftcard" id="giftcard">
-      <div class="giftcard__intro revelar">
-        <p class="eyebrow">Gift card</p>
-        <h2 class="titulo">Que elija <span class="trazo">su favorito.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4,14 C50,2 80,22 130,12 S220,4 296,14" /></svg></span></h2>
-        <p class="texto-suave">Eliges el monto, lo pagas y te enviamos por WhatsApp una imagen lista para regalar, con un código único válido para una compra.</p>
-      </div>
-      <div class="giftcard__opciones">
-        <div class="giftcard__item revelar" style="--retraso:0s">
-          <button type="button" class="giftcard__visual" data-ver="BV-GC-10" aria-label="Ver gift card de $10.000">
-            <span class="gift"><span class="gift__isotipo" aria-hidden="true"></span><span class="gift__etiqueta">Gift card</span><span class="gift__monto">$10.000</span><span class="gift__marca">BuenaVibra</span></span>
-          </button>
-          <button type="button" class="btn btn--linea btn--ancho" data-agregar="BV-GC-10">Agregar $10.000</button>
-        </div>
-        <div class="giftcard__item revelar" style="--retraso:0.08s">
-          <button type="button" class="giftcard__visual" data-ver="BV-GC-20" aria-label="Ver gift card de $20.000">
-            <span class="gift"><span class="gift__isotipo" aria-hidden="true"></span><span class="gift__etiqueta">Gift card</span><span class="gift__monto">$20.000</span><span class="gift__marca">BuenaVibra</span></span>
-          </button>
-          <button type="button" class="btn btn--linea btn--ancho" data-agregar="BV-GC-20">Agregar $20.000</button>
-        </div>
-        <div class="giftcard__item revelar" style="--retraso:0.16s">
-          <button type="button" class="giftcard__visual" data-ver="BV-GC-40" aria-label="Ver gift card de $40.000">
-            <span class="gift"><span class="gift__isotipo" aria-hidden="true"></span><span class="gift__etiqueta">Gift card</span><span class="gift__monto">$40.000</span><span class="gift__marca">BuenaVibra</span></span>
-          </button>
-          <button type="button" class="btn btn--linea btn--ancho" data-agregar="BV-GC-40">Agregar $40.000</button>
-        </div>
-      </div>
+    <!-- ===== 5. POR QUÉ BUENAVIBRA ===== -->
+    <section class="seccion-uva" id="por-que" aria-label="Por qué BuenaVibra">
+      <ul class="pilares seccion">
+        <li class="pilar revelar" style="--retraso:0.00s"><span class="pilar__icono"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l3.5 7.5L28 13l-6 6 1.5 8.5L16 23.5 8.5 27.5 10 19l-6-6 8.5-1.5z"/></svg></span><h3>Lo que no llega a regiones</h3></li>
+        <li class="pilar revelar" style="--retraso:0.07s"><span class="pilar__icono"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27s-10-6.2-10-13a5.5 5.5 0 0 1 10-3.2A5.5 5.5 0 0 1 26 14c0 6.8-10 13-10 13z"/></svg></span><h3>Sin repetidos</h3></li>
+        <li class="pilar revelar" style="--retraso:0.14s"><span class="pilar__icono"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h16V8H3z M19 12h5l4 4v2h-9 M8 23a2 2 0 1 0 0 .1 M23 23a2 2 0 1 0 0 .1"/></svg></span><h3>Sin esperar envíos</h3></li>
+        <li class="pilar revelar" style="--retraso:0.21s"><span class="pilar__icono"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h20v13H14l-6 5v-5H6z M11 14h10 M11 17h6"/></svg></span><h3>Ayuda para elegir</h3></li>
+      </ul>
     </section>
 
 
-    <!-- ===== 7. CÓMO COMPRAR ===== -->
-    <section class="seccion pasos" id="como-comprar">
-      <div class="seccion__cabecera revelar">
-        <p class="eyebrow">Cómo comprar</p>
-        <h2 class="titulo">Simple, <span class="trazo">directo y cercano.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4,14 C50,2 80,22 130,12 S220,4 296,14" /></svg></span></h2>
+    <!-- ===== 6. PACKS ===== -->
+    <section class="seccion packs bloque-deco" id="packs">
+      <figure class="deco deco--packs" aria-hidden="true">
+        <img src="img/deco/packs.webp" alt="Body wash y body lotion Japanese Cherry Blossom de Bath &amp; Body Works" onerror="this.parentElement.classList.add('deco--vacio')">
+        <figcaption class="deco__guia"><b>Espacio para foto</b>Dos o tres productos juntos (por ejemplo un splash y una crema), PNG sin fondo (1000×1000)<span>img/deco/packs.webp</span></figcaption>
+      </figure>
+      <div class="packs__intro revelar">
+        <p class="eyebrow"><span class="eyebrow__ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10l11-5 11 5v12l-11 5-11-5z M5 10l11 5 11-5 M16 15v12"/></svg></span>Packs y combos</p>
+        <h2 class="titulo">Combina y <span class="trazo">ahorra.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4,14 C50,2 80,22 130,12 S220,4 296,14" /></svg></span></h2>
+        <ul class="combos-precio">
+          <li><b>2 minis</b><span>$16.990</span></li>
+          <li><b>Full + mini</b><span>$27.990</span></li>
+        </ul>
+        <div class="packs__botones">
+          <button type="button" class="btn btn--lleno" data-ver="BV-SET-TRAVEL">Arma tu set</button>
+          <a class="btn btn--linea" href="catalogo.html?categoria=packs">Ver packs</a>
+        </div>
       </div>
-      <div class="pasos__recorrido">
-        <svg class="pasos__linea" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,40 C80,40 110,30 167,30 C250,30 270,8 333,8 C400,8 430,30 500,30 C570,30 600,52 667,52 C735,52 760,30 833,30 C900,30 930,20 1000,20" />
-        </svg>
-        <ol class="pasos__lista">
-          <li class="paso"><span class="paso__num">1</span><h3>Arma tu carrito</h3><p>Revisa el catálogo y agrega lo que te guste.</p></li>
-          <li class="paso"><span class="paso__num">2</span><h3>Elige cómo recibirlo</h3><p>Retiro gratis, delivery en Copiapó y Paipote, o envío a otra ciudad.</p></li>
-          <li class="paso"><span class="paso__num">3</span><h3>Envía tu pedido</h3><p>Llega completo a nuestro WhatsApp y coordinamos el pago y la entrega.</p></li>
-        </ol>
-      </div>
+      <ul class="packs__lista" id="packs-lista" data-packs="iconos" data-boton="pildora"></ul>
     </section>
 
 
-    <!-- ===== 8. ENTREGAS ===== -->
-    <section class="seccion-crema" id="entregas">
+    <!-- ===== PARA TUS VIAJES (lista VIAJE en datos.js) ===== -->
+    <section class="viaje" id="viaje">
+      <svg class="viaje__ruta" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 540 C 220 400 400 600 620 440 S 990 310 1220 110"/></svg>
       <div class="seccion">
-        <div class="seccion__cabecera revelar">
-          <p class="eyebrow">Entregas</p>
-          <h2 class="titulo">Como te <span class="trazo">acomode.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4,14 C50,2 80,22 130,12 S220,4 296,14" /></svg></span></h2>
+        <div class="viaje__cab revelar">
+          <div>
+            <p class="viaje__etiqueta">Para tus viajes</p>
+            <h2 class="titulo viaje__titulo">Todo cabe <em>en la maleta de mano.</em></h2>
+          </div>
+          <div class="viaje__der">
+            <p class="viaje__nota">Tamaños travel aptos para cabina, sets para tu neceser y organizadores de equipaje.</p>
+          </div>
         </div>
-        <div class="entregas">
-          <article class="entrega revelar" style="--retraso:0s">
-            <h3>Retiro</h3>
-            <p class="entrega__precio">Gratis</p>
-            <p>Av. Los Loros con Villarrica (dirección referencial). Si prefieres Uber, lo coordinas y pagas tú, nos indicas el vehículo y le entregamos tu pedido.</p>
-          </article>
-          <article class="entrega revelar" style="--retraso:0.07s">
-            <h3>Delivery Copiapó</h3>
-            <p class="entrega__precio">$3.000</p>
-            <p>Dentro de la comuna, coordinado con 24 h de anticipación. Mismo día: $4.000, sujeto a disponibilidad.</p>
-          </article>
-          <article class="entrega revelar" style="--retraso:0.14s">
-            <h3>Delivery Paipote</h3>
-            <p class="entrega__precio">$4.000</p>
-            <p>Coordinado con 24 h de anticipación. Mismo día: $5.000, sujeto a disponibilidad.</p>
-          </article>
-          <article class="entrega revelar" style="--retraso:0.21s">
-            <h3>Otras ciudades</h3>
-            <p class="entrega__precio">Blue Express</p>
-            <p>Cotizamos el envío por WhatsApp según tu ciudad. Requiere pago previo.</p>
-          </article>
-        </div>
-        <p class="entregas__nota revelar">Lunes a viernes, de 10:00 a 18:00. Entregamos una vez pagado el total y estamos atentos por WhatsApp en todo momento.</p>
+        <ul class="viaje__grilla" id="viaje-lista"></ul>
       </div>
     </section>
 
 
-    <!-- ===== 9. PREGUNTAS FRECUENTES ===== -->
+    <!-- Bloque "Piezas únicas" en pausa: se rediseñará más adelante -->
+
+
+    <!-- ===== 8. CÓMO COMPRAR: el isotipo se llena al hacer scroll ===== -->
+    <section class="comprar" id="como-comprar">
+      <div class="comprar__escena">
+        <div class="comprar__figura" aria-hidden="true">
+          <div class="iso-llenado">
+            <div class="iso-llenado__liquido">
+              <svg class="ola" viewBox="0 0 480 40" preserveAspectRatio="none"><path class="ola__atras" d="M0 20 Q30 8 60 20 T120 20 T180 20 T240 20 T300 20 T360 20 T420 20 T480 20 V40 H0z"/><path class="ola__frente" d="M0 20 Q30 32 60 20 T120 20 T180 20 T240 20 T300 20 T360 20 T420 20 T480 20 V40 H0z"/></svg>
+              <i class="burbuja"></i><i class="burbuja"></i><i class="burbuja"></i>
+            </div>
+          </div>
+          <div class="comprar__reglas"><span>4</span><span>3</span><span>2</span><span>1</span></div>
+        </div>
+        <div class="comprar__cab">
+          <h2 class="titulo">Cómo <span class="trazo">comprar<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4,14 C50,2 80,22 130,12 S220,4 296,14" /></svg></span></h2>
+          <p class="comprar__sub">¡4 pasos y listo!</p>
+        </div>
+        <div class="comprar__linea">
+          <span class="comprar__barra"></span>
+          <ol class="comprar__pasos">
+            <li class="pm"><span class="pm__ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13h20l-2-6H8z M7 13v12h18V13 M13 25v-6h6v6"/></svg></span><div><h3>Elige tus productos</h3><p>En el catálogo de la web.</p></div></li>
+            <li class="pm"><span class="pm__ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 11h16l-1.5 15h-13z M12 11a4 4 0 0 1 8 0"/></svg></span><div><h3>Agrégalos al carrito</h3><p>Suma lo que quieras.</p></div></li>
+            <li class="pm"><span class="pm__ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28s-8-8-8-14a8 8 0 0 1 16 0c0 6-8 14-8 14z M16 11a3 3 0 1 0 .1 0"/></svg></span><div><h3>Elige retiro o envío</h3><p>Retiro gratis, delivery u otra ciudad.</p></div></li>
+            <li class="pm"><span class="pm__ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25l1.5-4.5A9.5 9.5 0 1 1 12 24z M12.5 12.5c.4 2.3 2.8 4.7 5 5.2l1.3-1.3 2.1 1c-.3 1.3-1.3 2-2.5 1.9-3.5-.4-6.8-3.7-7.2-7.2-.1-1.2.6-2.2 1.9-2.5l1 2.1z"/></svg></span><div><h3>Envía tu pedido por WhatsApp</h3><p>Ahí se coordina el pago y la entrega.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== 9. ENTREGAS ===== -->
+    <section class="seccion" id="entregas">
+      <ul class="entregas-ico">
+        <li class="revelar" style="--retraso:0.00s"><span class="entregas-ico__ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15l11-9 11 9 M8 13v12h16V13 M14 25v-6h4v6"/></svg></span><h3>Retiro</h3><p>Gratis</p></li>
+        <li class="revelar" style="--retraso:0.07s"><span class="entregas-ico__ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h16V8H3z M19 12h5l4 4v2h-9 M8 23a2 2 0 1 0 0 .1 M23 23a2 2 0 1 0 0 .1"/></svg></span><h3>Delivery Copiapó</h3><p>$3.000</p></li>
+        <li class="revelar" style="--retraso:0.14s"><span class="entregas-ico__ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h16V8H3z M19 12h5l4 4v2h-9 M8 23a2 2 0 1 0 0 .1 M23 23a2 2 0 1 0 0 .1"/></svg></span><h3>Delivery Paipote</h3><p>$4.000</p></li>
+        <li class="revelar" style="--retraso:0.21s"><span class="entregas-ico__ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10l11-5 11 5v12l-11 5-11-5z M5 10l11 5 11-5 M16 15v12"/></svg></span><h3>Otras ciudades</h3><p>Blue Express</p></li>
+      </ul>
+      <p class="entregas__nota"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5a11 11 0 1 0 .1 0 M16 10v6l4 3"/></svg></span>Lunes a viernes, 10:00 a 18:00 · <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9h24v15H4z M4 14h24 M8 20h5"/></svg></span>Se entrega con el pago completo</p>
+    </section>
+
+
+    <!-- ===== 10. GIFT CARD ===== -->
+    <section class="seccion-crema bloque-deco" id="giftcard">
+      <figure class="deco deco--gift" aria-hidden="true">
+        <img src="img/deco/regalo.webp" alt="Set Into the Night de Bath &amp; Body Works: shower gel, splash y crema" onerror="this.parentElement.classList.add('deco--vacio')">
+        <figcaption class="deco__guia"><b>Espacio para foto</b>Bolsa de regalo o moño, PNG sin fondo (900×900)<span>img/deco/regalo.webp</span></figcaption>
+      </figure>
+      <div class="seccion giftcard">
+        <div class="giftcard__intro revelar">
+          <p class="eyebrow"><span class="eyebrow__ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13h22v5H5z M7 18h18v9H7z M16 13v14 M16 13c-3-5-8-5-8-2s5 2 8 2c3 0 8 1 8-2s-5-3-8 2z"/></svg></span>Gift card</p>
+          <h2 class="titulo">Que elija <span class="trazo">su favorito.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4,14 C50,2 80,22 130,12 S220,4 296,14" /></svg></span></h2>
+          <p class="texto-suave">Llega por WhatsApp, lista para regalar.</p>
+        </div>
+        <div class="giftcard__opciones">
+          <div class="giftcard__item revelar" style="--retraso:0.00s">
+            <button type="button" class="giftcard__visual" data-ver="BV-GC-10" aria-label="Ver gift card de $10.000">
+              <span class="gift"><span class="gift__isotipo" aria-hidden="true"></span><span class="gift__etiqueta">Gift card</span><span class="gift__monto">$10.000</span><span class="gift__marca">BuenaVibra</span></span>
+            </button>
+            <button type="button" class="btn btn--linea btn--ancho" data-agregar="BV-GC-10">Agregar $10.000</button>
+          </div>
+          <div class="giftcard__item revelar" style="--retraso:0.08s">
+            <button type="button" class="giftcard__visual" data-ver="BV-GC-20" aria-label="Ver gift card de $20.000">
+              <span class="gift"><span class="gift__isotipo" aria-hidden="true"></span><span class="gift__etiqueta">Gift card</span><span class="gift__monto">$20.000</span><span class="gift__marca">BuenaVibra</span></span>
+            </button>
+            <button type="button" class="btn btn--linea btn--ancho" data-agregar="BV-GC-20">Agregar $20.000</button>
+          </div>
+          <div class="giftcard__item revelar" style="--retraso:0.16s">
+            <button type="button" class="giftcard__visual" data-ver="BV-GC-40" aria-label="Ver gift card de $40.000">
+              <span class="gift"><span class="gift__isotipo" aria-hidden="true"></span><span class="gift__etiqueta">Gift card</span><span class="gift__monto">$40.000</span><span class="gift__marca">BuenaVibra</span></span>
+            </button>
+            <button type="button" class="btn btn--linea btn--ancho" data-agregar="BV-GC-40">Agregar $40.000</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== 11. PREGUNTAS FRECUENTES ===== -->
     <section class="seccion preguntas" id="preguntas">
       <div class="preguntas__intro revelar">
         <p class="eyebrow">Preguntas frecuentes</p>
-        <h2 class="titulo">Todo lo que <span class="trazo">necesitas saber.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4,14 C50,2 80,22 130,12 S220,4 296,14" /></svg></span></h2>
-        <p class="texto-suave">¿Te quedó alguna duda? <a href="https://wa.me/56977808647?text=%C2%A1Hola%21%20Tengo%20una%20pregunta%20sobre%20BuenaVibra%20%F0%9F%92%9C" target="_blank" rel="noopener">Escríbenos</a></p>
+        <h2 class="titulo"><span class="trazo">Dudas rápidas.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4,14 C50,2 80,22 130,12 S220,4 296,14" /></svg></span></h2>
+        <a class="btn btn--linea preguntas__wa" href="https://wa.me/56977808647?text=%C2%A1Hola%21%20Tengo%20una%20pregunta%20sobre%20BuenaVibra%20%F0%9F%92%9C" target="_blank" rel="noopener"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25l1.5-4.5A9.5 9.5 0 1 1 12 24z M12.5 12.5c.4 2.3 2.8 4.7 5 5.2l1.3-1.3 2.1 1c-.3 1.3-1.3 2-2.5 1.9-3.5-.4-6.8-3.7-7.2-7.2-.1-1.2.6-2.2 1.9-2.5l1 2.1z"/></svg></span>Escribir por WhatsApp</a>
       </div>
       <div class="preguntas__lista">
-        <details class="pregunta"><summary>¿Cómo compro?</summary><p>Agrega productos al carrito, elige cómo recibirlos y toca "Enviar pedido por WhatsApp". Nos llega todo el detalle y coordinamos el pago y la entrega.</p></details>
-        <details class="pregunta"><summary>¿Cómo pago?</summary><p>Por transferencia. Si retiras, también puedes pagar en efectivo avisando antes. Los envíos requieren pago previo, y entregamos una vez pagado el total.</p></details>
-        <details class="pregunta"><summary>¿Cuánto cuesta el delivery?</summary><p>Copiapó $3.000 y Paipote $4.000, coordinado con 24 h de anticipación. El mismo día cuesta $4.000 en Copiapó y $5.000 en Paipote, sujeto a disponibilidad.</p></details>
-        <details class="pregunta"><summary>¿Puedo retirar?</summary><p>Sí, gratis en Av. Los Loros con Villarrica (dirección referencial), de lunes a viernes entre 10:00 y 18:00, a coordinar. También puedes mandar un Uber: lo pagas tú y nos indicas el vehículo.</p></details>
-        <details class="pregunta"><summary>¿Envían a otras ciudades?</summary><p>Sí, vía Blue Express. Elige "Envío a otra ciudad" en el carrito, indica tu ciudad y te enviamos la cotización por WhatsApp.</p></details>
-        <details class="pregunta"><summary>¿Cómo funciona la gift card?</summary><p>Eliges el monto ($10.000, $20.000 o $40.000), la pagas y te enviamos por WhatsApp una imagen lista para regalar, con un código único válido para una sola compra.</p></details>
-        <details class="pregunta"><summary>¿Los productos son originales?</summary><p>[Origen de los productos: cómo y dónde se compran]</p></details>
+        <details class="pregunta"><summary>¿Los productos son originales?</summary><p>Sí. Son productos originales, importados desde Estados Unidos o traídos desde Santiago.</p></details>
+        <details class="pregunta"><summary>¿Cómo pago?</summary><p>Por transferencia. Si retiras, también en efectivo avisando antes. Los envíos requieren pago previo.</p></details>
+        <details class="pregunta"><summary>¿Cuánto cuesta el delivery?</summary><p>Copiapó $3.000 y Paipote $4.000, con 24 h de anticipación. Mismo día: $4.000 y $5.000, según disponibilidad.</p></details>
+        <details class="pregunta"><summary>¿Dónde retiro?</summary><p>Gratis en Av. Los Loros con Villarrica (dirección referencial), de lunes a viernes entre 10:00 y 18:00, a coordinar.</p></details>
+        <details class="pregunta"><summary>¿Envían a otras ciudades?</summary><p>Sí, por Blue Express. El envío se cotiza por WhatsApp según tu ciudad.</p></details>
+        <details class="pregunta"><summary>¿Cómo funciona la gift card?</summary><p>Eliges el monto, la pagas y recibes por WhatsApp una imagen lista para regalar, con un código de un solo uso.</p></details>
+        <details class="pregunta"><summary>¿Vuelven los agotados?</summary><p>Algunos sí y otros no: el inventario rota. Toca "Avísame si vuelve" en el producto.</p></details>
       </div>
     </section>
 
@@ -277,7 +313,7 @@
         <a href="catalogo.html">Catálogo</a>
         <a href="catalogo.html?categoria=packs">Packs</a>
         <a href="index.html#giftcard">Gift card</a>
-        <a href="index.html#entregas">Entregas</a>
+        <a href="index.html#como-comprar">Cómo comprar</a>
         <a href="index.html#preguntas">Preguntas</a>
       </nav>
       <div class="footer__contacto">
@@ -296,5 +332,6 @@
   <script src="./datos.js"></script>
   <script src="./script.js"></script>
   <script src="./inicio.js"></script>
+  <script src="./presupuesto.js"></script>
 </body>
 </html>
